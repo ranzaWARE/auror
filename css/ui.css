@@ -738,12 +738,13 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 /* ---- Toast (.aurorToast) ---------------------------------------------
    Confirmation of something already done. It never asks, never blocks,
    and never carries the only copy of an error — anything the user must
-   act on belongs in the page. Stack lives bottom-right, bottom-centre on
-   a phone where the corner is hard to see. */
+   act on belongs in the page. Stack lives bottom-centre on every screen
+   (from Raptor): it lands where the eye already is after acting, and a
+   corner on a wide monitor goes unseen — so does the Annulla in it. */
 .aurorToastStack{
   position: fixed; z-index: 210;
-  right: 16px; bottom: 16px;
-  display: flex; flex-direction: column; gap: 8px;
+  left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
   pointer-events: none;
 }
 .aurorToast{
@@ -762,16 +763,19 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 .aurorToast[data-leaving]{ opacity: 0; transform: translateY(6px); transition: opacity var(--auror-dur-base) var(--auror-ease), transform var(--auror-dur-base) var(--auror-ease); }
 .aurorToast svg{ width: 15px; height: 15px; flex-shrink: 0; }
 .aurorToast .toastMsg{ flex: 1; min-width: 0; }
+/* The action is the reason the toast waits 8s: amber and bold, so Annulla
+   reads as a button at a glance rather than as a link in the sentence. */
 .aurorToast .toastAct{
-  font: inherit; font-size: 12px; font-weight: 600;
+  font: inherit; font-size: 13px; font-weight: 700;
   background: none; border: none; cursor: pointer;
-  color: var(--inverse-text); text-decoration: underline; padding: 0;
+  color: var(--accent); padding: 0 2px; min-height: 28px;
   flex-shrink: 0;
 }
+.aurorToast .toastAct:hover{ color: var(--accent-hover); }
 .aurorToast--success svg{ color: var(--success); }
 .aurorToast--danger svg{ color: var(--danger); }
 @media (max-width: 560px){
-  .aurorToastStack{ left: 16px; right: 16px; bottom: 16px; align-items: stretch; }
+  .aurorToastStack{ left: 16px; right: 16px; transform: none; align-items: stretch; }
   .aurorToast{ max-width: none; }
 }
 
@@ -819,6 +823,7 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 [data-theme="eink"] .aurorToast{ box-shadow: none; border-width: 2px; }
 [data-theme="eink"] .aurorToast{ background: #000; color: #fff; border-color: #000; }
 [data-theme="eink"] .aurorToast svg{ color: #fff; }
+[data-theme="eink"] .aurorToast .toastAct{ color: #fff; text-decoration: underline; }
 [data-theme="eink"] .aurorNotice{ background: #fff; color: #000; border: 2px solid #000; }
 [data-theme="eink"] .aurorNotice strong{ color: #000; }
 [data-theme="eink"] .aurorNotice a{ color: #000; }
@@ -942,3 +947,15 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 [data-theme="eink"] .aurorEntry--event,
 [data-theme="eink"] .aurorEntry--alarm{ background: var(--text); color: var(--surface-raised); }
 [data-theme="eink"] .aurorEntry .tm{ color: inherit; }
+
+/* ---- Touch targets ---------------------------------------------------
+   From Raptor: on a finger, 32px controls get missed. Where the primary
+   pointer is coarse (phones, tablets) every control grows to 44px, the
+   usual minimum. Mouse and pen layouts keep their density untouched. */
+@media (pointer: coarse){
+  .aurorBtn{ min-height: 44px; padding-left: 14px; padding-right: 14px; }
+  .themeToggle, .iconBtn, .dsNavToggle{ width: 44px; height: 44px; }
+  .iconBtnSm{ width: 36px; height: 36px; }
+  .aurorInput, .aurorSelect{ height: 44px; }
+  .aurorChip{ min-height: 40px; }
+}

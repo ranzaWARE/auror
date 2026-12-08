@@ -168,3 +168,10 @@ system. Everything is additive; no existing class or token changes.
   width), drop the grid column too, not just its width: a zero-width
   column still keeps its gap, and the content stops short of the header's
   edge. Header and content share one edge or the page looks misaligned.
+- **Toast in the middle.** Bottom-right is where nobody looks on a wide
+  monitor, and a missed toast is a missed Annulla. Bottom-centre lands
+  where the eye already is. The action is amber and bold so it reads as a
+  button, not as part of the sentence.
+- **44px where there is a finger.** Raptor runs on phones; 32px controls
+  got missed. Sizes grow only under `pointer: coarse`, so the dense
+  desktop drawing UI keeps its density.

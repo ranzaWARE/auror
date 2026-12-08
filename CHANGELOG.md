@@ -49,6 +49,19 @@ timers. Both self-hosted, SIL OFL.
 
 ## Unreleased
 
+### Breaking
+Nothing is renamed and nothing throws, but three things look different
+(from Raptor). Check screens that position things around them.
+- **Toast stack is bottom-centre on every screen**, not bottom-right.
+  Anything you placed to dodge the bottom-right corner can move back.
+- **Toast action is amber and bold**, no longer underlined. In e-ink it
+  stays white and underlined.
+- **Touch targets: 44px on coarse pointers.** Under `@media (pointer:
+  coarse)` `.aurorBtn`, `.aurorInput`, `.aurorSelect`, `.iconBtn`,
+  `.themeToggle` and `.dsNavToggle` grow to 44px, `.iconBtnSm` to 36px,
+  `.aurorChip` to 40px. Mouse layouts are untouched; on phones and
+  tablets rows of controls get taller.
+
 ### Added
 - `js/i18n.js` — the string table the Voice section always documented, now
   real. IT default, EN equal, `data-i18n` / `-placeholder` / `-title`
