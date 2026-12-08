@@ -49,7 +49,7 @@ legata a uno stato dell'app. Nomi dei file: `<app>-<posa>`.
 | Raptor | Velociraptor | ✅ impronta | ✅ | ✅ corre | ✅ | ✅ ruggisce | ✅ corre, frena, ruggisce |
 | Mimus | Gallimimus | ✅ | ✅ | ✅ corre | ✅ | ✅ balla, cuore | ✅ corre, «HI» |
 
-Mimus resta largo 48, com'è su Auror TV: è l'unica eccezione ai 64.
+Mimus parte dal Mimus 2.0 di Auror TV (largo 48) ed è portato a 64 con `pxscale`, come Raptor. Nessuna eccezione ai 64.
 
 | Quetza | Quetzalcoatlus | ✅ | ✅ plana | ✅ vola | ✅ plana a occhi chiusi | ✅ becco aperto, cuore | ✅ «HI» |
 | Stego | Stegosauro | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -68,7 +68,7 @@ della loro misura e si spostano soltanto.
 | Generatore | Parte da |
 | --- | --- |
 | `tools/make-raptor.py <raptor>` | GIF della mascotte in app, larga 50 |
-| `tools/make-mimus.py <auror-tv>` | Mimus 2.0 di `scripts/auror-mimus-music.py`, largo 48, non ingrandito |
+| `tools/make-mimus.py <auror-tv>` | Mimus 2.0 di `scripts/auror-mimus-music.py`, largo 48, portato a 64 |
 | `tools/make-quetza.py <quetza> <auror-tv>` | `docs/make-icon.py` di Quetza, largo 54 |
 | `tools/make-icons.py` | icone attuali di Mimus (40) e Quetza (54), rimpicciolite a 32 |
 
