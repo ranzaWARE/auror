@@ -414,6 +414,30 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
   display: block; margin: 0 0 6px;
 }
 
+/* ---- Chip: a coloured item, filled -----------------------------------
+   Calendar entries, project and layer labels: anything that carries a
+   user-chosen colour. The colour fills the whole rounded shape and the text
+   is white or ink, whichever contrasts more (js/ink.js picks the modifier).
+   No tinted fill with a coloured stripe on the left: at 12px the stripe
+   reads as a border and the tint loses the colour. Hover brightens the
+   fill; it never changes the shape. */
+.dsChip{
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 20px; padding: 2px 7px;
+  border: 0; border-radius: var(--auror-r);
+  background: var(--chip, var(--accent));
+  color: var(--ink-on-light);
+  font: inherit; font-size: 12px; line-height: 16px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: filter var(--auror-dur-fast) ease;
+}
+.dsChip--onDark{ color: var(--ink-on-dark); }
+.dsChip--onLight{ color: var(--ink-on-light); }
+button.dsChip{ cursor: pointer; }
+button.dsChip:hover{ filter: brightness(1.08) saturate(1.1); }
+.dsChip .dsChipMeta{ font-family: var(--auror-mono); font-size: 11px; font-weight: 400; opacity: .85; }
+[data-theme="eink"] .dsChip{ background: var(--text); color: var(--surface-raised); filter: none; }
+
 /* ---- Tags / badges / keyboard keys ----------------------------------- */
 .dsTag{
   font-size: 12px; padding: 6px 10px;

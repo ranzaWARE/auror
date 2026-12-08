@@ -26,6 +26,7 @@ stacked-table treatment for narrow screens, modal, toast and empty state.
   `AurorI18n.todo()` lists what still needs an English string.
 - `js/audio-bar.js` — drag and width-resize for the floating audio bar.
 - `js/overlays.js` — modal focus trap and the toast stack.
+- `js/ink.js` — `AurorInk.on(hex)`: white or ink text on a user colour.
 
 ## Type
 
@@ -52,3 +53,7 @@ package, lets you upgrade one app at a time.
 - The brand mark is dark on `--text`, fixed in height and free in width.
 - `--record` means "capture running", not "destructive" — it is a separate
   token from `--danger`.
+- A coloured item is a solid chip (`.dsChip`): the colour fills the rounded
+  shape, the text is white or ink by contrast (`--ink-on-dark` /
+  `--ink-on-light`, picked by `js/ink.js`). Never a tint with a coloured
+  stripe on the left.
