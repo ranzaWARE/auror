@@ -38,6 +38,8 @@ def load(path):
 def check(meta, w, h):
     """What the sprite breaks, if anything."""
     kind = meta.get("kind", "mascot")
+    if kind == "origine":   # the drawing a set was made from, kept for reference
+        return []
     if kind == "icon":
         return [] if max(w, h) <= 32 and max(w, h) >= 24 else ["icona: soggetto %dx%d, la regola vuole 24–32 su griglia 32" % (w, h)]
     if "scale" in meta:   # a pose drawn at the same scale as its siblings

@@ -1,5 +1,5 @@
 # app: Quetza
-# kind: icon
+# kind: origine
 # note: Icona di Quetza, stile pieno
 XX....................................................
 .XXX..................................................

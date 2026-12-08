@@ -86,6 +86,9 @@ Nothing is renamed and nothing throws, but three things look different
   the rule (icons on a 32 grid, mascots 64 wide, 1/8 gap, one colour),
   text sprites, `render.py` (theme-following SVG, light/dark PNG, contact
   sheet, rule check) and `.aurorPixel`. Gallery in the Icons section.
+- Mascots of Raptor, Mimus and Quetza at 64 in the five base poses
+  (aspetta, muove, dorme, festeggia, saluta), light and dark GIFs, and
+  32-grid icons for Mimus and Quetza. Generators in `pixel/tools/`.
 
 ### Fixed
 - `js/overlays.js` header listed `AurorModal.confirm()`, which never

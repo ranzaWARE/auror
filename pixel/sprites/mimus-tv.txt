@@ -1,5 +1,5 @@
 # app: Auror TV
-# kind: mascot
+# kind: origine
 # note: Mimus 2.0 nello screensaver di Auror TV (cella 8px)
 .....................................XXXXX......
 ....................................XXX.XXXX....

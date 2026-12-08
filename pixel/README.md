@@ -47,15 +47,33 @@ legata a uno stato dell'app. Nomi dei file: `<app>-<posa>`.
 | App | Animale | Icona 32 | aspetta | muove | dorme | festeggia | saluta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Raptor | Velociraptor | ✅ impronta | ✅ | ✅ corre | ✅ | ✅ ruggisce | ✅ corre, frena, ruggisce |
-| Mimus | Gallimimus | ⚠️ 40, pieno | ❌ | ✅ corre | ✅ | ✅ cuore | ❌ |
-| Quetza | Quetzalcoatlus | ⚠️ 54, pieno | ❌ | ✅ vola | ❌ | ❌ | ✅ «HI» |
+| Mimus | Gallimimus | ✅ | ✅ | ✅ corre | ✅ | ✅ balla, cuore | ✅ corre, «HI» |
+| Quetza | Quetzalcoatlus | ✅ | ✅ plana | ✅ vola | ✅ plana a occhi chiusi | ✅ becco aperto, cuore | ✅ «HI» |
 | Stego | Stegosauro | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Tanys | Tanystropheus | ❌ lettera T | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-⚠️ = c'è ma non rispetta la regola. Le mascotte di Mimus e Quetza sono a
-pixel pieni senza spazio e più strette di 64: vanno portate alla regola
-come è stato fatto per Raptor. Auror e Auror TV non sono dinosauri:
-Auror TV usa Mimus come mascotte.
+Auror e Auror TV non sono dinosauri: Auror TV usa Mimus come mascotte.
+
+## Da dove vengono
+
+Le mascotte esistenti sono state portate a 64 con `tools/pxscale.py`, non
+ridisegnate: ogni pixel pieno si allarga col vicino più prossimo, i dettagli
+sottili (cresta, denti, becco, frange) restano di un pixel e si allungano
+solo lungo la loro linea, gli accenti (Z, cuori, «HI», ruggito) restano
+della loro misura e si spostano soltanto.
+
+| Generatore | Parte da |
+| --- | --- |
+| `tools/make-raptor.py <raptor>` | GIF della mascotte in app, larga 50 |
+| `tools/make-mimus.py <auror-tv>` | Mimus 2.0 di `scripts/auror-mimus-music.py`, largo 48 |
+| `tools/make-quetza.py <quetza> <auror-tv>` | `docs/make-icon.py` di Quetza, largo 54 |
+| `tools/make-icons.py` | icone attuali di Mimus (40) e Quetza (54), rimpicciolite a 32 |
+
+Le GIF sono in `gif/<app>-<posa>-chiaro.gif` e `-scuro.gif`, cella 8 px
+con 1 px di spazio, sfondo trasparente. In pagina si mostrano a metà, così
+sugli schermi ad alta densità ogni pixel è netto. Le app non sono state
+toccate. `mimus`, `quetza` e `mimus-tv` in `sprites/` sono i disegni di
+partenza (`kind: origine`).
 
 ## Come si usa
 
@@ -76,33 +94,3 @@ In pagina:
 ```html
 <span class="aurorPixel" style="width: 128px"><!-- contenuto di svg/raptor-impronta.svg --></span>
 ```
-
-## Stato
-
-| Sprite | App | Tipo | Misura | Regola |
-| --- | --- | --- | --- | --- |
-| `raptor-impronta` | Raptor | icona | 25 × 28 | ok, è l'icona in uso |
-| `raptor-piumato-64` | Raptor | mascotte | 64 × 40 | ok |
-| `raptor-corre` `-aspetta` `-frena` `-ruggisce` | Raptor | mascotte | 64 × 42–43 | ok, portate a 64 |
-| `raptor-dorme` | Raptor | mascotte | 62 × 13 | ok, stessa scala delle altre pose (sdraiato è più corto) |
-| `mimus-tv` | Auror TV | mascotte | 48 × 36 | larga 48, non 64 |
-| `mimus` | Mimus | icona | 40 × 30 | oltre 32, stile pieno senza spazi |
-| `quetza` | Quetza | icona | 54 × 21 | oltre 32, stile pieno senza spazi |
-
-### Mascotte di Raptor a 64
-
-Le cinque pose sono la mascotte già in app (larga 50), portata a 64 con la
-stessa scala per tutte, così cambiando posa non cambia la misura. Ogni
-pixel pieno si allarga col vicino più prossimo; i dettagli sottili (cresta,
-denti, frange della coda) restano di un pixel, così non si ingrossano.
-
-`gif/raptor-<posa>-chiaro.gif` e `-scuro.gif` hanno tutti i fotogrammi e
-gli stessi tempi delle originali, con cella di 8 px e 1 px di spazio
-(1/8). Gli accenti, cioè le Z del sonno e il ruggito ambra, restano nel
-loro colore. In pagina si mostrano a metà (larghe circa 256 px), così
-sugli schermi ad alta densità ogni pixel è netto. Le GIF di Raptor in app
-non sono state toccate.
-
-Le altre fonti: Mimus TV dalla GIF di Auror TV, Mimus e Quetza dai loro
-`make-icon.py`, l'impronta da `raptor/scripts/make-icon.py`, il raptor
-piumato da `raptor-64-pixel.json`.

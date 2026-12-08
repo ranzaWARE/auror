@@ -1,5 +1,5 @@
 # app: Mimus
-# kind: icon
+# kind: origine
 # note: Icona macOS di MIMUS, stile pieno
 ...............................XXXX.....
 ..............................XXXXXXX...
