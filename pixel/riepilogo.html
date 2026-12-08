@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascotte pixel</title>
+<meta name="claude:search" content="Riepilogo a grandezza piena delle mascotte e delle icone in pixel delle app: per ogni app l'icona a 32 e le cinque pose animate (aspetta, muove, dorme, festeggia, saluta), in tema chiaro e scuro. Pixel quadrati monocromatici con spazio tra un pixel e l'altro, come uno sprite sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sprite sheet laid out on the bench, plain and exact
+   IDEA: a contact sheet where every sprite is shown at its true pixel size
+   PICTURE: the animated mascots themselves, full size, light beside dark
+   COLOUR and TYPE: AUROR ink on white, AUROR dark tiles, amber only as the rule mark; Space Grotesk + Space Mono
+   LAYOUT: one band per app, icon then five poses, each pose a light/dark pair */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1216);--ink:light-dark(#111827,#eef0f3);--muted:light-dark(#5d6472,#99a2af);--line:light-dark(#e3e6ea,#262b33);--amber:#f5a000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.lede{max-width:70ch;color:var(--muted);margin:0}
+.rule{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:14px}
+.rule li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--amber);margin-right:8px}
+.app{border-top:1px solid var(--line);padding:36px 0 8px}
+.app header{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:20px}
+.app h2{margin:0;font-size:32px;line-height:1.05}
+.app header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.icons{display:flex;gap:12px}
+.ico{display:grid;place-items:center;border-radius:22%;line-height:0}
+.ico span{display:block}.ico svg{width:100%;height:auto;display:block;shape-rendering:crispEdges}
+.light{background:#fff;color:#111827;border:1px solid #e3e6ea}
+.dark{background:#15191f;color:#f0f0f5;border:1px solid #262b33}
+.pose{margin:0 0 28px}
+.pose h3{margin:0 0 10px;font-size:20px;font-weight:700}
+.pose h3 span{font-weight:400;font-size:14px;color:var(--muted);margin-left:8px}
+.pair{display:flex;flex-wrap:wrap;gap:12px}
+.tile{border-radius:12px;padding:16px;overflow-x:auto;max-width:100%}
+.tile img{display:block;image-rendering:pixelated}
+.todo{border:1px dashed var(--line);border-radius:12px;padding:24px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+code{font-family:"Space Mono",monospace;font-size:13px}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Mascotte e icone pixel</h1>
+  <p class="lede">Ogni app ha un'icona a 32 e una mascotte con cinque pose. Qui sono mostrate alla loro misura vera: ogni pixel dello sprite è 8 pixel dello schermo, 7 accesi e 1 di spazio.</p>
+  <ul class="rule"><li>icone su griglia 32</li><li>mascotte larghe 64 (Mimus 48)</li><li>spazio 1/8 della cella</li><li>un colore, gli accenti a parte</li></ul>
+
+  <section class="app">
+    <header>
+      <div class="icons">
+        <div class="ico light" style="width:248px;height:272px"><span style="width:199px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24.875 27.875" shape-rendering="crispEdges"><path fill="currentColor" d="M24 0h0.875v0.875h-0.875zM22 1h0.875v0.875h-0.875zM23 1h0.875v0.875h-0.875zM21 2h0.875v0.875h-0.875zM22 2h0.875v0.875h-0.875zM23 2h0.875v0.875h-0.875zM20 3h0.875v0.875h-0.875zM21 3h0.875v0.875h-0.875zM22 3h0.875v0.875h-0.875zM0 4h0.875v0.875h-0.875zM19 4h0.875v0.875h-0.875zM20 4h0.875v0.875h-0.875zM21 4h0.875v0.875h-0.875zM22 4h0.875v0.875h-0.875zM0 5h0.875v0.875h-0.875zM1 5h0.875v0.875h-0.875zM20 5h0.875v0.875h-0.875zM21 5h0.875v0.875h-0.875zM22 5h0.875v0.875h-0.875zM0 6h0.875v0.875h-0.875zM1 6h0.875v0.875h-0.875zM2 6h0.875v0.875h-0.875zM21 6h0.875v0.875h-0.875zM0 7h0.875v0.875h-0.875zM1 7h0.875v0.875h-0.875zM2 7h0.875v0.875h-0.875zM18 7h0.875v0.875h-0.875zM19 7h0.875v0.875h-0.875zM0 8h0.875v0.875h-0.875zM1 8h0.875v0.875h-0.875zM2 8h0.875v0.875h-0.875zM3 8h0.875v0.875h-0.875zM17 8h0.875v0.875h-0.875zM18 8h0.875v0.875h-0.875zM19 8h0.875v0.875h-0.875zM0 9h0.875v0.875h-0.875zM1 9h0.875v0.875h-0.875zM2 9h0.875v0.875h-0.875zM16 9h0.875v0.875h-0.875zM17 9h0.875v0.875h-0.875zM18 9h0.875v0.875h-0.875zM19 9h0.875v0.875h-0.875zM15 10h0.875v0.875h-0.875zM16 10h0.875v0.875h-0.875zM17 10h0.875v0.875h-0.875zM18 10h0.875v0.875h-0.875zM19 10h0.875v0.875h-0.875zM3 11h0.875v0.875h-0.875zM14 11h0.875v0.875h-0.875zM15 11h0.875v0.875h-0.875zM16 11h0.875v0.875h-0.875zM17 11h0.875v0.875h-0.875zM18 11h0.875v0.875h-0.875zM2 12h0.875v0.875h-0.875zM3 12h0.875v0.875h-0.875zM4 12h0.875v0.875h-0.875zM14 12h0.875v0.875h-0.875zM15 12h0.875v0.875h-0.875zM16 12h0.875v0.875h-0.875zM17 12h0.875v0.875h-0.875zM18 12h0.875v0.875h-0.875zM2 13h0.875v0.875h-0.875zM3 13h0.875v0.875h-0.875zM4 13h0.875v0.875h-0.875zM5 13h0.875v0.875h-0.875zM13 13h0.875v0.875h-0.875zM14 13h0.875v0.875h-0.875zM15 13h0.875v0.875h-0.875zM16 13h0.875v0.875h-0.875zM17 13h0.875v0.875h-0.875zM2 14h0.875v0.875h-0.875zM3 14h0.875v0.875h-0.875zM4 14h0.875v0.875h-0.875zM5 14h0.875v0.875h-0.875zM13 14h0.875v0.875h-0.875zM14 14h0.875v0.875h-0.875zM15 14h0.875v0.875h-0.875zM16 14h0.875v0.875h-0.875zM3 15h0.875v0.875h-0.875zM4 15h0.875v0.875h-0.875zM5 15h0.875v0.875h-0.875zM6 15h0.875v0.875h-0.875zM12 15h0.875v0.875h-0.875zM13 15h0.875v0.875h-0.875zM14 15h0.875v0.875h-0.875zM15 15h0.875v0.875h-0.875zM16 15h0.875v0.875h-0.875zM3 16h0.875v0.875h-0.875zM4 16h0.875v0.875h-0.875zM5 16h0.875v0.875h-0.875zM6 16h0.875v0.875h-0.875zM11 16h0.875v0.875h-0.875zM12 16h0.875v0.875h-0.875zM13 16h0.875v0.875h-0.875zM14 16h0.875v0.875h-0.875zM15 16h0.875v0.875h-0.875zM3 17h0.875v0.875h-0.875zM4 17h0.875v0.875h-0.875zM5 17h0.875v0.875h-0.875zM6 17h0.875v0.875h-0.875zM7 17h0.875v0.875h-0.875zM11 17h0.875v0.875h-0.875zM12 17h0.875v0.875h-0.875zM13 17h0.875v0.875h-0.875zM14 17h0.875v0.875h-0.875zM4 18h0.875v0.875h-0.875zM5 18h0.875v0.875h-0.875zM6 18h0.875v0.875h-0.875zM7 18h0.875v0.875h-0.875zM10 18h0.875v0.875h-0.875zM11 18h0.875v0.875h-0.875zM12 18h0.875v0.875h-0.875zM13 18h0.875v0.875h-0.875zM14 18h0.875v0.875h-0.875zM5 19h0.875v0.875h-0.875zM6 19h0.875v0.875h-0.875zM7 19h0.875v0.875h-0.875zM8 19h0.875v0.875h-0.875zM10 19h0.875v0.875h-0.875zM11 19h0.875v0.875h-0.875zM12 19h0.875v0.875h-0.875zM13 19h0.875v0.875h-0.875zM5 20h0.875v0.875h-0.875zM6 20h0.875v0.875h-0.875zM7 20h0.875v0.875h-0.875zM8 20h0.875v0.875h-0.875zM9 20h0.875v0.875h-0.875zM10 20h0.875v0.875h-0.875zM11 20h0.875v0.875h-0.875zM12 20h0.875v0.875h-0.875zM13 20h0.875v0.875h-0.875zM5 21h0.875v0.875h-0.875zM6 21h0.875v0.875h-0.875zM7 21h0.875v0.875h-0.875zM8 21h0.875v0.875h-0.875zM9 21h0.875v0.875h-0.875zM10 21h0.875v0.875h-0.875zM11 21h0.875v0.875h-0.875zM12 21h0.875v0.875h-0.875zM5 22h0.875v0.875h-0.875zM6 22h0.875v0.875h-0.875zM7 22h0.875v0.875h-0.875zM8 22h0.875v0.875h-0.875zM9 22h0.875v0.875h-0.875zM10 22h0.875v0.875h-0.875zM11 22h0.875v0.875h-0.875zM12 22h0.875v0.875h-0.875zM5 23h0.875v0.875h-0.875zM6 23h0.875v0.875h-0.875zM7 23h0.875v0.875h-0.875zM8 23h0.875v0.875h-0.875zM9 23h0.875v0.875h-0.875zM10 23h0.875v0.875h-0.875zM11 23h0.875v0.875h-0.875zM12 23h0.875v0.875h-0.875zM6 24h0.875v0.875h-0.875zM7 24h0.875v0.875h-0.875zM8 24h0.875v0.875h-0.875zM9 24h0.875v0.875h-0.875zM10 24h0.875v0.875h-0.875zM11 24h0.875v0.875h-0.875zM6 25h0.875v0.875h-0.875zM7 25h0.875v0.875h-0.875zM8 25h0.875v0.875h-0.875zM9 25h0.875v0.875h-0.875zM10 25h0.875v0.875h-0.875zM11 25h0.875v0.875h-0.875zM7 26h0.875v0.875h-0.875zM8 26h0.875v0.875h-0.875zM9 26h0.875v0.875h-0.875zM10 26h0.875v0.875h-0.875zM11 26h0.875v0.875h-0.875zM8 27h0.875v0.875h-0.875zM9 27h0.875v0.875h-0.875z"/></svg></span></div>
+        <div class="ico dark" style="width:248px;height:272px"><span style="width:199px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24.875 27.875" shape-rendering="crispEdges"><path fill="currentColor" d="M24 0h0.875v0.875h-0.875zM22 1h0.875v0.875h-0.875zM23 1h0.875v0.875h-0.875zM21 2h0.875v0.875h-0.875zM22 2h0.875v0.875h-0.875zM23 2h0.875v0.875h-0.875zM20 3h0.875v0.875h-0.875zM21 3h0.875v0.875h-0.875zM22 3h0.875v0.875h-0.875zM0 4h0.875v0.875h-0.875zM19 4h0.875v0.875h-0.875zM20 4h0.875v0.875h-0.875zM21 4h0.875v0.875h-0.875zM22 4h0.875v0.875h-0.875zM0 5h0.875v0.875h-0.875zM1 5h0.875v0.875h-0.875zM20 5h0.875v0.875h-0.875zM21 5h0.875v0.875h-0.875zM22 5h0.875v0.875h-0.875zM0 6h0.875v0.875h-0.875zM1 6h0.875v0.875h-0.875zM2 6h0.875v0.875h-0.875zM21 6h0.875v0.875h-0.875zM0 7h0.875v0.875h-0.875zM1 7h0.875v0.875h-0.875zM2 7h0.875v0.875h-0.875zM18 7h0.875v0.875h-0.875zM19 7h0.875v0.875h-0.875zM0 8h0.875v0.875h-0.875zM1 8h0.875v0.875h-0.875zM2 8h0.875v0.875h-0.875zM3 8h0.875v0.875h-0.875zM17 8h0.875v0.875h-0.875zM18 8h0.875v0.875h-0.875zM19 8h0.875v0.875h-0.875zM0 9h0.875v0.875h-0.875zM1 9h0.875v0.875h-0.875zM2 9h0.875v0.875h-0.875zM16 9h0.875v0.875h-0.875zM17 9h0.875v0.875h-0.875zM18 9h0.875v0.875h-0.875zM19 9h0.875v0.875h-0.875zM15 10h0.875v0.875h-0.875zM16 10h0.875v0.875h-0.875zM17 10h0.875v0.875h-0.875zM18 10h0.875v0.875h-0.875zM19 10h0.875v0.875h-0.875zM3 11h0.875v0.875h-0.875zM14 11h0.875v0.875h-0.875zM15 11h0.875v0.875h-0.875zM16 11h0.875v0.875h-0.875zM17 11h0.875v0.875h-0.875zM18 11h0.875v0.875h-0.875zM2 12h0.875v0.875h-0.875zM3 12h0.875v0.875h-0.875zM4 12h0.875v0.875h-0.875zM14 12h0.875v0.875h-0.875zM15 12h0.875v0.875h-0.875zM16 12h0.875v0.875h-0.875zM17 12h0.875v0.875h-0.875zM18 12h0.875v0.875h-0.875zM2 13h0.875v0.875h-0.875zM3 13h0.875v0.875h-0.875zM4 13h0.875v0.875h-0.875zM5 13h0.875v0.875h-0.875zM13 13h0.875v0.875h-0.875zM14 13h0.875v0.875h-0.875zM15 13h0.875v0.875h-0.875zM16 13h0.875v0.875h-0.875zM17 13h0.875v0.875h-0.875zM2 14h0.875v0.875h-0.875zM3 14h0.875v0.875h-0.875zM4 14h0.875v0.875h-0.875zM5 14h0.875v0.875h-0.875zM13 14h0.875v0.875h-0.875zM14 14h0.875v0.875h-0.875zM15 14h0.875v0.875h-0.875zM16 14h0.875v0.875h-0.875zM3 15h0.875v0.875h-0.875zM4 15h0.875v0.875h-0.875zM5 15h0.875v0.875h-0.875zM6 15h0.875v0.875h-0.875zM12 15h0.875v0.875h-0.875zM13 15h0.875v0.875h-0.875zM14 15h0.875v0.875h-0.875zM15 15h0.875v0.875h-0.875zM16 15h0.875v0.875h-0.875zM3 16h0.875v0.875h-0.875zM4 16h0.875v0.875h-0.875zM5 16h0.875v0.875h-0.875zM6 16h0.875v0.875h-0.875zM11 16h0.875v0.875h-0.875zM12 16h0.875v0.875h-0.875zM13 16h0.875v0.875h-0.875zM14 16h0.875v0.875h-0.875zM15 16h0.875v0.875h-0.875zM3 17h0.875v0.875h-0.875zM4 17h0.875v0.875h-0.875zM5 17h0.875v0.875h-0.875zM6 17h0.875v0.875h-0.875zM7 17h0.875v0.875h-0.875zM11 17h0.875v0.875h-0.875zM12 17h0.875v0.875h-0.875zM13 17h0.875v0.875h-0.875zM14 17h0.875v0.875h-0.875zM4 18h0.875v0.875h-0.875zM5 18h0.875v0.875h-0.875zM6 18h0.875v0.875h-0.875zM7 18h0.875v0.875h-0.875zM10 18h0.875v0.875h-0.875zM11 18h0.875v0.875h-0.875zM12 18h0.875v0.875h-0.875zM13 18h0.875v0.875h-0.875zM14 18h0.875v0.875h-0.875zM5 19h0.875v0.875h-0.875zM6 19h0.875v0.875h-0.875zM7 19h0.875v0.875h-0.875zM8 19h0.875v0.875h-0.875zM10 19h0.875v0.875h-0.875zM11 19h0.875v0.875h-0.875zM12 19h0.875v0.875h-0.875zM13 19h0.875v0.875h-0.875zM5 20h0.875v0.875h-0.875zM6 20h0.875v0.875h-0.875zM7 20h0.875v0.875h-0.875zM8 20h0.875v0.875h-0.875zM9 20h0.875v0.875h-0.875zM10 20h0.875v0.875h-0.875zM11 20h0.875v0.875h-0.875zM12 20h0.875v0.875h-0.875zM13 20h0.875v0.875h-0.875zM5 21h0.875v0.875h-0.875zM6 21h0.875v0.875h-0.875zM7 21h0.875v0.875h-0.875zM8 21h0.875v0.875h-0.875zM9 21h0.875v0.875h-0.875zM10 21h0.875v0.875h-0.875zM11 21h0.875v0.875h-0.875zM12 21h0.875v0.875h-0.875zM5 22h0.875v0.875h-0.875zM6 22h0.875v0.875h-0.875zM7 22h0.875v0.875h-0.875zM8 22h0.875v0.875h-0.875zM9 22h0.875v0.875h-0.875zM10 22h0.875v0.875h-0.875zM11 22h0.875v0.875h-0.875zM12 22h0.875v0.875h-0.875zM5 23h0.875v0.875h-0.875zM6 23h0.875v0.875h-0.875zM7 23h0.875v0.875h-0.875zM8 23h0.875v0.875h-0.875zM9 23h0.875v0.875h-0.875zM10 23h0.875v0.875h-0.875zM11 23h0.875v0.875h-0.875zM12 23h0.875v0.875h-0.875zM6 24h0.875v0.875h-0.875zM7 24h0.875v0.875h-0.875zM8 24h0.875v0.875h-0.875zM9 24h0.875v0.875h-0.875zM10 24h0.875v0.875h-0.875zM11 24h0.875v0.875h-0.875zM6 25h0.875v0.875h-0.875zM7 25h0.875v0.875h-0.875zM8 25h0.875v0.875h-0.875zM9 25h0.875v0.875h-0.875zM10 25h0.875v0.875h-0.875zM11 25h0.875v0.875h-0.875zM7 26h0.875v0.875h-0.875zM8 26h0.875v0.875h-0.875zM9 26h0.875v0.875h-0.875zM10 26h0.875v0.875h-0.875zM11 26h0.875v0.875h-0.875zM8 27h0.875v0.875h-0.875zM9 27h0.875v0.875h-0.875z"/></svg></span></div>
+      </div>
+      <div><h2>Raptor</h2><p>Velociraptor · icona 25×28</p></div>
+    </header>
+      <div class="pose">
+        <h3>aspetta <span>home, attesa lunga</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/raptor-aspetta-chiaro.gif" alt="Raptor aspetta, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/raptor-aspetta-scuro.gif" alt="Raptor aspetta, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>muove <span>sincronizzazione, caricamento</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/raptor-muove-chiaro.gif" alt="Raptor muove, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/raptor-muove-scuro.gif" alt="Raptor muove, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>dorme <span>niente da fare, offline</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/raptor-dorme-chiaro.gif" alt="Raptor dorme, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/raptor-dorme-scuro.gif" alt="Raptor dorme, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>festeggia <span>lavoro finito</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/raptor-festeggia-chiaro.gif" alt="Raptor festeggia, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/raptor-festeggia-scuro.gif" alt="Raptor festeggia, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>saluta <span>primo avvio, login</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/raptor-saluta-chiaro.gif" alt="Raptor saluta, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/raptor-saluta-scuro.gif" alt="Raptor saluta, tema scuro"></div>
+        </div>
+      </div>
+  </section>
+  <section class="app">
+    <header>
+      <div class="icons">
+        <div class="ico light" style="width:304px;height:304px"><span style="width:255px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.875 23.875" shape-rendering="crispEdges"><path fill="currentColor" d="M24 0h0.875v0.875h-0.875zM25 0h0.875v0.875h-0.875zM26 0h0.875v0.875h-0.875zM27 0h0.875v0.875h-0.875zM24 1h0.875v0.875h-0.875zM25 1h0.875v0.875h-0.875zM27 1h0.875v0.875h-0.875zM28 1h0.875v0.875h-0.875zM29 1h0.875v0.875h-0.875zM30 1h0.875v0.875h-0.875zM31 1h0.875v0.875h-0.875zM24 2h0.875v0.875h-0.875zM25 2h0.875v0.875h-0.875zM26 2h0.875v0.875h-0.875zM27 2h0.875v0.875h-0.875zM28 2h0.875v0.875h-0.875zM29 2h0.875v0.875h-0.875zM30 2h0.875v0.875h-0.875zM31 2h0.875v0.875h-0.875zM24 3h0.875v0.875h-0.875zM25 3h0.875v0.875h-0.875zM26 3h0.875v0.875h-0.875zM27 3h0.875v0.875h-0.875zM24 4h0.875v0.875h-0.875zM25 4h0.875v0.875h-0.875zM26 4h0.875v0.875h-0.875zM24 5h0.875v0.875h-0.875zM25 5h0.875v0.875h-0.875zM26 5h0.875v0.875h-0.875zM23 6h0.875v0.875h-0.875zM24 6h0.875v0.875h-0.875zM25 6h0.875v0.875h-0.875zM26 6h0.875v0.875h-0.875zM23 7h0.875v0.875h-0.875zM24 7h0.875v0.875h-0.875zM25 7h0.875v0.875h-0.875zM22 8h0.875v0.875h-0.875zM23 8h0.875v0.875h-0.875zM24 8h0.875v0.875h-0.875zM25 8h0.875v0.875h-0.875zM20 9h0.875v0.875h-0.875zM21 9h0.875v0.875h-0.875zM22 9h0.875v0.875h-0.875zM23 9h0.875v0.875h-0.875zM24 9h0.875v0.875h-0.875zM25 9h0.875v0.875h-0.875zM14 10h0.875v0.875h-0.875zM15 10h0.875v0.875h-0.875zM16 10h0.875v0.875h-0.875zM17 10h0.875v0.875h-0.875zM18 10h0.875v0.875h-0.875zM19 10h0.875v0.875h-0.875zM20 10h0.875v0.875h-0.875zM21 10h0.875v0.875h-0.875zM22 10h0.875v0.875h-0.875zM23 10h0.875v0.875h-0.875zM24 10h0.875v0.875h-0.875zM0 11h0.875v0.875h-0.875zM1 11h0.875v0.875h-0.875zM9 11h0.875v0.875h-0.875zM10 11h0.875v0.875h-0.875zM11 11h0.875v0.875h-0.875zM12 11h0.875v0.875h-0.875zM13 11h0.875v0.875h-0.875zM14 11h0.875v0.875h-0.875zM15 11h0.875v0.875h-0.875zM16 11h0.875v0.875h-0.875zM17 11h0.875v0.875h-0.875zM18 11h0.875v0.875h-0.875zM19 11h0.875v0.875h-0.875zM20 11h0.875v0.875h-0.875zM21 11h0.875v0.875h-0.875zM22 11h0.875v0.875h-0.875zM23 11h0.875v0.875h-0.875zM24 11h0.875v0.875h-0.875zM1 12h0.875v0.875h-0.875zM2 12h0.875v0.875h-0.875zM3 12h0.875v0.875h-0.875zM6 12h0.875v0.875h-0.875zM7 12h0.875v0.875h-0.875zM8 12h0.875v0.875h-0.875zM9 12h0.875v0.875h-0.875zM10 12h0.875v0.875h-0.875zM11 12h0.875v0.875h-0.875zM12 12h0.875v0.875h-0.875zM13 12h0.875v0.875h-0.875zM14 12h0.875v0.875h-0.875zM15 12h0.875v0.875h-0.875zM16 12h0.875v0.875h-0.875zM17 12h0.875v0.875h-0.875zM18 12h0.875v0.875h-0.875zM19 12h0.875v0.875h-0.875zM20 12h0.875v0.875h-0.875zM21 12h0.875v0.875h-0.875zM22 12h0.875v0.875h-0.875zM23 12h0.875v0.875h-0.875zM24 12h0.875v0.875h-0.875zM2 13h0.875v0.875h-0.875zM3 13h0.875v0.875h-0.875zM4 13h0.875v0.875h-0.875zM5 13h0.875v0.875h-0.875zM6 13h0.875v0.875h-0.875zM7 13h0.875v0.875h-0.875zM8 13h0.875v0.875h-0.875zM9 13h0.875v0.875h-0.875zM10 13h0.875v0.875h-0.875zM11 13h0.875v0.875h-0.875zM12 13h0.875v0.875h-0.875zM13 13h0.875v0.875h-0.875zM14 13h0.875v0.875h-0.875zM15 13h0.875v0.875h-0.875zM16 13h0.875v0.875h-0.875zM17 13h0.875v0.875h-0.875zM18 13h0.875v0.875h-0.875zM19 13h0.875v0.875h-0.875zM20 13h0.875v0.875h-0.875zM21 13h0.875v0.875h-0.875zM22 13h0.875v0.875h-0.875zM23 13h0.875v0.875h-0.875zM24 13h0.875v0.875h-0.875zM25 13h0.875v0.875h-0.875zM26 13h0.875v0.875h-0.875zM5 14h0.875v0.875h-0.875zM6 14h0.875v0.875h-0.875zM7 14h0.875v0.875h-0.875zM8 14h0.875v0.875h-0.875zM9 14h0.875v0.875h-0.875zM10 14h0.875v0.875h-0.875zM11 14h0.875v0.875h-0.875zM12 14h0.875v0.875h-0.875zM13 14h0.875v0.875h-0.875zM14 14h0.875v0.875h-0.875zM15 14h0.875v0.875h-0.875zM16 14h0.875v0.875h-0.875zM17 14h0.875v0.875h-0.875zM18 14h0.875v0.875h-0.875zM19 14h0.875v0.875h-0.875zM20 14h0.875v0.875h-0.875zM21 14h0.875v0.875h-0.875zM22 14h0.875v0.875h-0.875zM23 14h0.875v0.875h-0.875zM26 14h0.875v0.875h-0.875zM27 14h0.875v0.875h-0.875zM11 15h0.875v0.875h-0.875zM12 15h0.875v0.875h-0.875zM13 15h0.875v0.875h-0.875zM14 15h0.875v0.875h-0.875zM15 15h0.875v0.875h-0.875zM16 15h0.875v0.875h-0.875zM17 15h0.875v0.875h-0.875zM18 15h0.875v0.875h-0.875zM19 15h0.875v0.875h-0.875zM20 15h0.875v0.875h-0.875zM21 15h0.875v0.875h-0.875zM22 15h0.875v0.875h-0.875zM23 15h0.875v0.875h-0.875zM12 16h0.875v0.875h-0.875zM13 16h0.875v0.875h-0.875zM14 16h0.875v0.875h-0.875zM15 16h0.875v0.875h-0.875zM16 16h0.875v0.875h-0.875zM17 16h0.875v0.875h-0.875zM18 16h0.875v0.875h-0.875zM19 16h0.875v0.875h-0.875zM20 16h0.875v0.875h-0.875zM21 16h0.875v0.875h-0.875zM22 16h0.875v0.875h-0.875zM12 17h0.875v0.875h-0.875zM13 17h0.875v0.875h-0.875zM14 17h0.875v0.875h-0.875zM15 17h0.875v0.875h-0.875zM16 17h0.875v0.875h-0.875zM19 17h0.875v0.875h-0.875zM20 17h0.875v0.875h-0.875zM21 17h0.875v0.875h-0.875zM22 17h0.875v0.875h-0.875zM11 18h0.875v0.875h-0.875zM12 18h0.875v0.875h-0.875zM13 18h0.875v0.875h-0.875zM14 18h0.875v0.875h-0.875zM20 18h0.875v0.875h-0.875zM21 18h0.875v0.875h-0.875zM22 18h0.875v0.875h-0.875zM10 19h0.875v0.875h-0.875zM11 19h0.875v0.875h-0.875zM12 19h0.875v0.875h-0.875zM21 19h0.875v0.875h-0.875zM22 19h0.875v0.875h-0.875zM9 20h0.875v0.875h-0.875zM10 20h0.875v0.875h-0.875zM11 20h0.875v0.875h-0.875zM21 20h0.875v0.875h-0.875zM22 20h0.875v0.875h-0.875zM8 21h0.875v0.875h-0.875zM9 21h0.875v0.875h-0.875zM10 21h0.875v0.875h-0.875zM21 21h0.875v0.875h-0.875zM22 21h0.875v0.875h-0.875zM7 22h0.875v0.875h-0.875zM8 22h0.875v0.875h-0.875zM9 22h0.875v0.875h-0.875zM21 22h0.875v0.875h-0.875zM22 22h0.875v0.875h-0.875zM23 22h0.875v0.875h-0.875zM6 23h0.875v0.875h-0.875zM7 23h0.875v0.875h-0.875zM8 23h0.875v0.875h-0.875zM9 23h0.875v0.875h-0.875zM21 23h0.875v0.875h-0.875zM22 23h0.875v0.875h-0.875zM23 23h0.875v0.875h-0.875zM24 23h0.875v0.875h-0.875zM25 23h0.875v0.875h-0.875z"/></svg></span></div>
+        <div class="ico dark" style="width:304px;height:304px"><span style="width:255px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.875 23.875" shape-rendering="crispEdges"><path fill="currentColor" d="M24 0h0.875v0.875h-0.875zM25 0h0.875v0.875h-0.875zM26 0h0.875v0.875h-0.875zM27 0h0.875v0.875h-0.875zM24 1h0.875v0.875h-0.875zM25 1h0.875v0.875h-0.875zM27 1h0.875v0.875h-0.875zM28 1h0.875v0.875h-0.875zM29 1h0.875v0.875h-0.875zM30 1h0.875v0.875h-0.875zM31 1h0.875v0.875h-0.875zM24 2h0.875v0.875h-0.875zM25 2h0.875v0.875h-0.875zM26 2h0.875v0.875h-0.875zM27 2h0.875v0.875h-0.875zM28 2h0.875v0.875h-0.875zM29 2h0.875v0.875h-0.875zM30 2h0.875v0.875h-0.875zM31 2h0.875v0.875h-0.875zM24 3h0.875v0.875h-0.875zM25 3h0.875v0.875h-0.875zM26 3h0.875v0.875h-0.875zM27 3h0.875v0.875h-0.875zM24 4h0.875v0.875h-0.875zM25 4h0.875v0.875h-0.875zM26 4h0.875v0.875h-0.875zM24 5h0.875v0.875h-0.875zM25 5h0.875v0.875h-0.875zM26 5h0.875v0.875h-0.875zM23 6h0.875v0.875h-0.875zM24 6h0.875v0.875h-0.875zM25 6h0.875v0.875h-0.875zM26 6h0.875v0.875h-0.875zM23 7h0.875v0.875h-0.875zM24 7h0.875v0.875h-0.875zM25 7h0.875v0.875h-0.875zM22 8h0.875v0.875h-0.875zM23 8h0.875v0.875h-0.875zM24 8h0.875v0.875h-0.875zM25 8h0.875v0.875h-0.875zM20 9h0.875v0.875h-0.875zM21 9h0.875v0.875h-0.875zM22 9h0.875v0.875h-0.875zM23 9h0.875v0.875h-0.875zM24 9h0.875v0.875h-0.875zM25 9h0.875v0.875h-0.875zM14 10h0.875v0.875h-0.875zM15 10h0.875v0.875h-0.875zM16 10h0.875v0.875h-0.875zM17 10h0.875v0.875h-0.875zM18 10h0.875v0.875h-0.875zM19 10h0.875v0.875h-0.875zM20 10h0.875v0.875h-0.875zM21 10h0.875v0.875h-0.875zM22 10h0.875v0.875h-0.875zM23 10h0.875v0.875h-0.875zM24 10h0.875v0.875h-0.875zM0 11h0.875v0.875h-0.875zM1 11h0.875v0.875h-0.875zM9 11h0.875v0.875h-0.875zM10 11h0.875v0.875h-0.875zM11 11h0.875v0.875h-0.875zM12 11h0.875v0.875h-0.875zM13 11h0.875v0.875h-0.875zM14 11h0.875v0.875h-0.875zM15 11h0.875v0.875h-0.875zM16 11h0.875v0.875h-0.875zM17 11h0.875v0.875h-0.875zM18 11h0.875v0.875h-0.875zM19 11h0.875v0.875h-0.875zM20 11h0.875v0.875h-0.875zM21 11h0.875v0.875h-0.875zM22 11h0.875v0.875h-0.875zM23 11h0.875v0.875h-0.875zM24 11h0.875v0.875h-0.875zM1 12h0.875v0.875h-0.875zM2 12h0.875v0.875h-0.875zM3 12h0.875v0.875h-0.875zM6 12h0.875v0.875h-0.875zM7 12h0.875v0.875h-0.875zM8 12h0.875v0.875h-0.875zM9 12h0.875v0.875h-0.875zM10 12h0.875v0.875h-0.875zM11 12h0.875v0.875h-0.875zM12 12h0.875v0.875h-0.875zM13 12h0.875v0.875h-0.875zM14 12h0.875v0.875h-0.875zM15 12h0.875v0.875h-0.875zM16 12h0.875v0.875h-0.875zM17 12h0.875v0.875h-0.875zM18 12h0.875v0.875h-0.875zM19 12h0.875v0.875h-0.875zM20 12h0.875v0.875h-0.875zM21 12h0.875v0.875h-0.875zM22 12h0.875v0.875h-0.875zM23 12h0.875v0.875h-0.875zM24 12h0.875v0.875h-0.875zM2 13h0.875v0.875h-0.875zM3 13h0.875v0.875h-0.875zM4 13h0.875v0.875h-0.875zM5 13h0.875v0.875h-0.875zM6 13h0.875v0.875h-0.875zM7 13h0.875v0.875h-0.875zM8 13h0.875v0.875h-0.875zM9 13h0.875v0.875h-0.875zM10 13h0.875v0.875h-0.875zM11 13h0.875v0.875h-0.875zM12 13h0.875v0.875h-0.875zM13 13h0.875v0.875h-0.875zM14 13h0.875v0.875h-0.875zM15 13h0.875v0.875h-0.875zM16 13h0.875v0.875h-0.875zM17 13h0.875v0.875h-0.875zM18 13h0.875v0.875h-0.875zM19 13h0.875v0.875h-0.875zM20 13h0.875v0.875h-0.875zM21 13h0.875v0.875h-0.875zM22 13h0.875v0.875h-0.875zM23 13h0.875v0.875h-0.875zM24 13h0.875v0.875h-0.875zM25 13h0.875v0.875h-0.875zM26 13h0.875v0.875h-0.875zM5 14h0.875v0.875h-0.875zM6 14h0.875v0.875h-0.875zM7 14h0.875v0.875h-0.875zM8 14h0.875v0.875h-0.875zM9 14h0.875v0.875h-0.875zM10 14h0.875v0.875h-0.875zM11 14h0.875v0.875h-0.875zM12 14h0.875v0.875h-0.875zM13 14h0.875v0.875h-0.875zM14 14h0.875v0.875h-0.875zM15 14h0.875v0.875h-0.875zM16 14h0.875v0.875h-0.875zM17 14h0.875v0.875h-0.875zM18 14h0.875v0.875h-0.875zM19 14h0.875v0.875h-0.875zM20 14h0.875v0.875h-0.875zM21 14h0.875v0.875h-0.875zM22 14h0.875v0.875h-0.875zM23 14h0.875v0.875h-0.875zM26 14h0.875v0.875h-0.875zM27 14h0.875v0.875h-0.875zM11 15h0.875v0.875h-0.875zM12 15h0.875v0.875h-0.875zM13 15h0.875v0.875h-0.875zM14 15h0.875v0.875h-0.875zM15 15h0.875v0.875h-0.875zM16 15h0.875v0.875h-0.875zM17 15h0.875v0.875h-0.875zM18 15h0.875v0.875h-0.875zM19 15h0.875v0.875h-0.875zM20 15h0.875v0.875h-0.875zM21 15h0.875v0.875h-0.875zM22 15h0.875v0.875h-0.875zM23 15h0.875v0.875h-0.875zM12 16h0.875v0.875h-0.875zM13 16h0.875v0.875h-0.875zM14 16h0.875v0.875h-0.875zM15 16h0.875v0.875h-0.875zM16 16h0.875v0.875h-0.875zM17 16h0.875v0.875h-0.875zM18 16h0.875v0.875h-0.875zM19 16h0.875v0.875h-0.875zM20 16h0.875v0.875h-0.875zM21 16h0.875v0.875h-0.875zM22 16h0.875v0.875h-0.875zM12 17h0.875v0.875h-0.875zM13 17h0.875v0.875h-0.875zM14 17h0.875v0.875h-0.875zM15 17h0.875v0.875h-0.875zM16 17h0.875v0.875h-0.875zM19 17h0.875v0.875h-0.875zM20 17h0.875v0.875h-0.875zM21 17h0.875v0.875h-0.875zM22 17h0.875v0.875h-0.875zM11 18h0.875v0.875h-0.875zM12 18h0.875v0.875h-0.875zM13 18h0.875v0.875h-0.875zM14 18h0.875v0.875h-0.875zM20 18h0.875v0.875h-0.875zM21 18h0.875v0.875h-0.875zM22 18h0.875v0.875h-0.875zM10 19h0.875v0.875h-0.875zM11 19h0.875v0.875h-0.875zM12 19h0.875v0.875h-0.875zM21 19h0.875v0.875h-0.875zM22 19h0.875v0.875h-0.875zM9 20h0.875v0.875h-0.875zM10 20h0.875v0.875h-0.875zM11 20h0.875v0.875h-0.875zM21 20h0.875v0.875h-0.875zM22 20h0.875v0.875h-0.875zM8 21h0.875v0.875h-0.875zM9 21h0.875v0.875h-0.875zM10 21h0.875v0.875h-0.875zM21 21h0.875v0.875h-0.875zM22 21h0.875v0.875h-0.875zM7 22h0.875v0.875h-0.875zM8 22h0.875v0.875h-0.875zM9 22h0.875v0.875h-0.875zM21 22h0.875v0.875h-0.875zM22 22h0.875v0.875h-0.875zM23 22h0.875v0.875h-0.875zM6 23h0.875v0.875h-0.875zM7 23h0.875v0.875h-0.875zM8 23h0.875v0.875h-0.875zM9 23h0.875v0.875h-0.875zM21 23h0.875v0.875h-0.875zM22 23h0.875v0.875h-0.875zM23 23h0.875v0.875h-0.875zM24 23h0.875v0.875h-0.875zM25 23h0.875v0.875h-0.875z"/></svg></span></div>
+      </div>
+      <div><h2>Mimus</h2><p>Gallimimus · largo 48 come su Auror TV · icona 32×24</p></div>
+    </header>
+      <div class="pose">
+        <h3>aspetta <span>home, attesa lunga</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/mimus-aspetta-chiaro.gif" alt="Mimus aspetta, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/mimus-aspetta-scuro.gif" alt="Mimus aspetta, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>muove <span>sincronizzazione, caricamento</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/mimus-muove-chiaro.gif" alt="Mimus muove, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/mimus-muove-scuro.gif" alt="Mimus muove, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>dorme <span>niente da fare, offline</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/mimus-dorme-chiaro.gif" alt="Mimus dorme, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/mimus-dorme-scuro.gif" alt="Mimus dorme, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>festeggia <span>lavoro finito</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/mimus-festeggia-chiaro.gif" alt="Mimus festeggia, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/mimus-festeggia-scuro.gif" alt="Mimus festeggia, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>saluta <span>primo avvio, login</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/mimus-saluta-chiaro.gif" alt="Mimus saluta, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/mimus-saluta-scuro.gif" alt="Mimus saluta, tema scuro"></div>
+        </div>
+      </div>
+  </section>
+  <section class="app">
+    <header>
+      <div class="icons">
+        <div class="ico light" style="width:304px;height:304px"><span style="width:255px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.875 11.875" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h0.875v0.875h-0.875zM1 0h0.875v0.875h-0.875zM1 1h0.875v0.875h-0.875zM2 1h0.875v0.875h-0.875zM21 1h0.875v0.875h-0.875zM22 1h0.875v0.875h-0.875zM2 2h0.875v0.875h-0.875zM3 2h0.875v0.875h-0.875zM4 2h0.875v0.875h-0.875zM20 2h0.875v0.875h-0.875zM21 2h0.875v0.875h-0.875zM22 2h0.875v0.875h-0.875zM23 2h0.875v0.875h-0.875zM24 2h0.875v0.875h-0.875zM25 2h0.875v0.875h-0.875zM4 3h0.875v0.875h-0.875zM5 3h0.875v0.875h-0.875zM6 3h0.875v0.875h-0.875zM7 3h0.875v0.875h-0.875zM20 3h0.875v0.875h-0.875zM21 3h0.875v0.875h-0.875zM23 3h0.875v0.875h-0.875zM24 3h0.875v0.875h-0.875zM25 3h0.875v0.875h-0.875zM26 3h0.875v0.875h-0.875zM27 3h0.875v0.875h-0.875zM28 3h0.875v0.875h-0.875zM29 3h0.875v0.875h-0.875zM5 4h0.875v0.875h-0.875zM6 4h0.875v0.875h-0.875zM7 4h0.875v0.875h-0.875zM8 4h0.875v0.875h-0.875zM9 4h0.875v0.875h-0.875zM19 4h0.875v0.875h-0.875zM20 4h0.875v0.875h-0.875zM21 4h0.875v0.875h-0.875zM22 4h0.875v0.875h-0.875zM23 4h0.875v0.875h-0.875zM24 4h0.875v0.875h-0.875zM25 4h0.875v0.875h-0.875zM26 4h0.875v0.875h-0.875zM27 4h0.875v0.875h-0.875zM28 4h0.875v0.875h-0.875zM29 4h0.875v0.875h-0.875zM30 4h0.875v0.875h-0.875zM31 4h0.875v0.875h-0.875zM6 5h0.875v0.875h-0.875zM7 5h0.875v0.875h-0.875zM8 5h0.875v0.875h-0.875zM9 5h0.875v0.875h-0.875zM10 5h0.875v0.875h-0.875zM11 5h0.875v0.875h-0.875zM18 5h0.875v0.875h-0.875zM19 5h0.875v0.875h-0.875zM20 5h0.875v0.875h-0.875zM7 6h0.875v0.875h-0.875zM8 6h0.875v0.875h-0.875zM9 6h0.875v0.875h-0.875zM10 6h0.875v0.875h-0.875zM11 6h0.875v0.875h-0.875zM12 6h0.875v0.875h-0.875zM17 6h0.875v0.875h-0.875zM18 6h0.875v0.875h-0.875zM19 6h0.875v0.875h-0.875zM7 7h0.875v0.875h-0.875zM8 7h0.875v0.875h-0.875zM9 7h0.875v0.875h-0.875zM10 7h0.875v0.875h-0.875zM11 7h0.875v0.875h-0.875zM12 7h0.875v0.875h-0.875zM13 7h0.875v0.875h-0.875zM16 7h0.875v0.875h-0.875zM17 7h0.875v0.875h-0.875zM18 7h0.875v0.875h-0.875zM7 8h0.875v0.875h-0.875zM8 8h0.875v0.875h-0.875zM9 8h0.875v0.875h-0.875zM10 8h0.875v0.875h-0.875zM11 8h0.875v0.875h-0.875zM12 8h0.875v0.875h-0.875zM13 8h0.875v0.875h-0.875zM14 8h0.875v0.875h-0.875zM15 8h0.875v0.875h-0.875zM16 8h0.875v0.875h-0.875zM6 9h0.875v0.875h-0.875zM7 9h0.875v0.875h-0.875zM8 9h0.875v0.875h-0.875zM9 9h0.875v0.875h-0.875zM10 9h0.875v0.875h-0.875zM11 9h0.875v0.875h-0.875zM12 9h0.875v0.875h-0.875zM13 9h0.875v0.875h-0.875zM14 9h0.875v0.875h-0.875zM15 9h0.875v0.875h-0.875zM5 10h0.875v0.875h-0.875zM6 10h0.875v0.875h-0.875zM8 10h0.875v0.875h-0.875zM9 10h0.875v0.875h-0.875zM10 10h0.875v0.875h-0.875zM11 10h0.875v0.875h-0.875zM12 10h0.875v0.875h-0.875zM3 11h0.875v0.875h-0.875zM4 11h0.875v0.875h-0.875zM5 11h0.875v0.875h-0.875zM7 11h0.875v0.875h-0.875zM8 11h0.875v0.875h-0.875z"/></svg></span></div>
+        <div class="ico dark" style="width:304px;height:304px"><span style="width:255px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.875 11.875" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h0.875v0.875h-0.875zM1 0h0.875v0.875h-0.875zM1 1h0.875v0.875h-0.875zM2 1h0.875v0.875h-0.875zM21 1h0.875v0.875h-0.875zM22 1h0.875v0.875h-0.875zM2 2h0.875v0.875h-0.875zM3 2h0.875v0.875h-0.875zM4 2h0.875v0.875h-0.875zM20 2h0.875v0.875h-0.875zM21 2h0.875v0.875h-0.875zM22 2h0.875v0.875h-0.875zM23 2h0.875v0.875h-0.875zM24 2h0.875v0.875h-0.875zM25 2h0.875v0.875h-0.875zM4 3h0.875v0.875h-0.875zM5 3h0.875v0.875h-0.875zM6 3h0.875v0.875h-0.875zM7 3h0.875v0.875h-0.875zM20 3h0.875v0.875h-0.875zM21 3h0.875v0.875h-0.875zM23 3h0.875v0.875h-0.875zM24 3h0.875v0.875h-0.875zM25 3h0.875v0.875h-0.875zM26 3h0.875v0.875h-0.875zM27 3h0.875v0.875h-0.875zM28 3h0.875v0.875h-0.875zM29 3h0.875v0.875h-0.875zM5 4h0.875v0.875h-0.875zM6 4h0.875v0.875h-0.875zM7 4h0.875v0.875h-0.875zM8 4h0.875v0.875h-0.875zM9 4h0.875v0.875h-0.875zM19 4h0.875v0.875h-0.875zM20 4h0.875v0.875h-0.875zM21 4h0.875v0.875h-0.875zM22 4h0.875v0.875h-0.875zM23 4h0.875v0.875h-0.875zM24 4h0.875v0.875h-0.875zM25 4h0.875v0.875h-0.875zM26 4h0.875v0.875h-0.875zM27 4h0.875v0.875h-0.875zM28 4h0.875v0.875h-0.875zM29 4h0.875v0.875h-0.875zM30 4h0.875v0.875h-0.875zM31 4h0.875v0.875h-0.875zM6 5h0.875v0.875h-0.875zM7 5h0.875v0.875h-0.875zM8 5h0.875v0.875h-0.875zM9 5h0.875v0.875h-0.875zM10 5h0.875v0.875h-0.875zM11 5h0.875v0.875h-0.875zM18 5h0.875v0.875h-0.875zM19 5h0.875v0.875h-0.875zM20 5h0.875v0.875h-0.875zM7 6h0.875v0.875h-0.875zM8 6h0.875v0.875h-0.875zM9 6h0.875v0.875h-0.875zM10 6h0.875v0.875h-0.875zM11 6h0.875v0.875h-0.875zM12 6h0.875v0.875h-0.875zM17 6h0.875v0.875h-0.875zM18 6h0.875v0.875h-0.875zM19 6h0.875v0.875h-0.875zM7 7h0.875v0.875h-0.875zM8 7h0.875v0.875h-0.875zM9 7h0.875v0.875h-0.875zM10 7h0.875v0.875h-0.875zM11 7h0.875v0.875h-0.875zM12 7h0.875v0.875h-0.875zM13 7h0.875v0.875h-0.875zM16 7h0.875v0.875h-0.875zM17 7h0.875v0.875h-0.875zM18 7h0.875v0.875h-0.875zM7 8h0.875v0.875h-0.875zM8 8h0.875v0.875h-0.875zM9 8h0.875v0.875h-0.875zM10 8h0.875v0.875h-0.875zM11 8h0.875v0.875h-0.875zM12 8h0.875v0.875h-0.875zM13 8h0.875v0.875h-0.875zM14 8h0.875v0.875h-0.875zM15 8h0.875v0.875h-0.875zM16 8h0.875v0.875h-0.875zM6 9h0.875v0.875h-0.875zM7 9h0.875v0.875h-0.875zM8 9h0.875v0.875h-0.875zM9 9h0.875v0.875h-0.875zM10 9h0.875v0.875h-0.875zM11 9h0.875v0.875h-0.875zM12 9h0.875v0.875h-0.875zM13 9h0.875v0.875h-0.875zM14 9h0.875v0.875h-0.875zM15 9h0.875v0.875h-0.875zM5 10h0.875v0.875h-0.875zM6 10h0.875v0.875h-0.875zM8 10h0.875v0.875h-0.875zM9 10h0.875v0.875h-0.875zM10 10h0.875v0.875h-0.875zM11 10h0.875v0.875h-0.875zM12 10h0.875v0.875h-0.875zM3 11h0.875v0.875h-0.875zM4 11h0.875v0.875h-0.875zM5 11h0.875v0.875h-0.875zM7 11h0.875v0.875h-0.875zM8 11h0.875v0.875h-0.875z"/></svg></span></div>
+      </div>
+      <div><h2>Quetza</h2><p>Quetzalcoatlus · icona 32×12</p></div>
+    </header>
+      <div class="pose">
+        <h3>aspetta <span>home, attesa lunga</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/quetza-aspetta-chiaro.gif" alt="Quetza aspetta, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/quetza-aspetta-scuro.gif" alt="Quetza aspetta, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>muove <span>sincronizzazione, caricamento</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/quetza-muove-chiaro.gif" alt="Quetza muove, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/quetza-muove-scuro.gif" alt="Quetza muove, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>dorme <span>niente da fare, offline</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/quetza-dorme-chiaro.gif" alt="Quetza dorme, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/quetza-dorme-scuro.gif" alt="Quetza dorme, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>festeggia <span>lavoro finito</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/quetza-festeggia-chiaro.gif" alt="Quetza festeggia, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/quetza-festeggia-scuro.gif" alt="Quetza festeggia, tema scuro"></div>
+        </div>
+      </div>
+      <div class="pose">
+        <h3>saluta <span>primo avvio, login</span></h3>
+        <div class="pair">
+          <div class="tile light"><img src="gif/quetza-saluta-chiaro.gif" alt="Quetza saluta, tema chiaro"></div>
+          <div class="tile dark"><img src="gif/quetza-saluta-scuro.gif" alt="Quetza saluta, tema scuro"></div>
+        </div>
+      </div>
+  </section>
+  <section class="app">
+    <header><div><h2>Stego e Tanys</h2><p>Stegosauro e Tanystropheus · da fare</p></div></header>
+    <div class="todo">Né icona né mascotte. La prima proposta per Stego non andava: da rifare.</div>
+  </section>
+  <footer>Sorgenti in <code>pixel/sprites/</code>, animazioni in <code>pixel/gif/</code>, generatori in <code>pixel/tools/</code>, regole in <code>pixel/README.md</code> del repo Auror.</footer>
+</main>
+</body>
+</html>
