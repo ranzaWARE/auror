@@ -959,3 +959,11 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
   .aurorInput, .aurorSelect{ height: 44px; }
   .aurorChip{ min-height: 40px; }
 }
+
+/* ---- Pixel sprite (.aurorPixel) --------------------------------------
+   Icons and mascots from pixel/svg/. One colour, taken from the theme;
+   the box sets the width, the SVG keeps its aspect. Rules in pixel/README. */
+.aurorPixel{ display: inline-block; color: var(--text); line-height: 0; }
+.aurorPixel svg{ width: 100%; height: auto; display: block; shape-rendering: crispEdges; }
+.aurorPixel img{ width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.aurorPixel--accent{ color: var(--accent); }

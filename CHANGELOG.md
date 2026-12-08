@@ -82,6 +82,10 @@ Nothing is renamed and nothing throws, but three things look different
   - `AurorModal.choose()` + `.modalFoot--choice` — "solo questo / tutta la
     serie / annulla" for recurring items. Returns a Promise.
   - `AurorToast.undo(message, onUndo)` — shorthand for delete-with-undo.
+- `pixel/` — pixel icons and mascots of every ranzaWARE app in one place:
+  the rule (icons on a 32 grid, mascots 64 wide, 1/8 gap, one colour),
+  text sprites, `render.py` (theme-following SVG, light/dark PNG, contact
+  sheet, rule check) and `.aurorPixel`. Gallery in the Icons section.
 
 ### Fixed
 - `js/overlays.js` header listed `AurorModal.confirm()`, which never

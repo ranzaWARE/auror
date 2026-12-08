@@ -30,6 +30,11 @@ Planning patterns from Raptor: kicker labels, chips, calendar entries
 - `js/overlays.js` — modal focus trap, `AurorModal.choose()` for
   multi-answer questions, the toast stack and `AurorToast.undo()`.
 
+## Pixel
+
+`pixel/` — icons and mascots of the apps as text sprites, the pixel rule
+and the renderer. See `pixel/README.md`.
+
 ## Type
 
 Space Grotesk for the interface, Space Mono for coordinates, code and timers.
