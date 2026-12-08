@@ -50,6 +50,15 @@ timers. Both self-hosted, SIL OFL.
 ## Unreleased
 
 ### Breaking
+
+- **Hover and selection are solid fills.** `.aurorBtn`, `.iconBtn`,
+  `.themeToggle`, `.dsNavToggle`, `.iconBtnSm`, nav links, `.aurorChip`,
+  stepper and audio-bar buttons now hover to solid amber with ink text
+  (`--hover-bg` / `--hover-text`). `aria-current` in the nav is ink with
+  light text (`--selected-bg` / `--selected-text`). `.aurorBtn.danger`
+  hovers solid red. `.aurorEntry` (task) is filled with its `--c`, no tint.
+  If your app has its own hover or selected rows, switch them to these
+  tokens; never `-soft`, `-tint` or `color-mix` for a state.
 Nothing is renamed and nothing throws, but three things look different
 (from Raptor). Check screens that position things around them.
 - **Toast stack is bottom-centre on every screen**, not bottom-right.
@@ -91,6 +100,8 @@ Nothing is renamed and nothing throws, but three things look different
   32-grid icons for Mimus and Quetza. Generators in `pixel/tools/`.
 
 ### Fixed
+
+- Dark theme: text on amber (primary buttons) was light grey on amber; it is now ink, `--text-on-accent: #111827`.
 - `js/overlays.js` header listed `AurorModal.confirm()`, which never
   existed. Now documents `choose()`.
 - Switch thumb travel is a transform instead of a change of `left`. Layout

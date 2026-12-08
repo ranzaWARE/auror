@@ -156,6 +156,14 @@
   --text-on-accent:     var(--auror-ink);         /* sits on amber */
   --text-on-inverse:    #fff;                     /* sits on dark sb */
 
+  /* Hover and selection — always a solid fill with contrasting text.
+     No tints, no transparency: the state has to read at a glance. */
+  --hover-bg:           var(--accent);
+  --hover-text:         var(--text-on-accent);
+  --selected-bg:        var(--text);
+  --selected-text:      var(--surface-raised);
+  --danger-hover-text:  #fff;
+
   /* Accent */
   --accent:             var(--auror-brand);
   --accent-hover:       var(--auror-brand-dark);
@@ -295,6 +303,10 @@
 
   --kick:               #f5a000;
 
+  /* Ink stays dark on amber: --auror-ink turns light in this theme */
+  --text-on-accent:     #111827;
+  --hover-text:         #111827;
+
   /* Inverse stays dark — same values, but borders pop a little more */
   --inverse-surface:    #0a121a;
   --inverse-border:     rgba(255,255,255,.08);
@@ -364,6 +376,12 @@
   --text-muted:         #4a4a4a;
   --text-on-accent:     #ffffff;
   --text-on-inverse:    #ffffff;
+
+  --hover-bg:           #000;
+  --hover-text:         #ffffff;
+  --selected-bg:        #000;
+  --selected-text:      #ffffff;
+  --danger-hover-text:  #ffffff;
 
   --accent:             #000;
   --accent-hover:       #000;

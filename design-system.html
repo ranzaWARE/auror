@@ -235,7 +235,7 @@
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     transition: background var(--auror-dur-base) ease, color var(--auror-dur-base) ease;
   }
-  .iconCell:hover{ background: var(--accent-tint); color: var(--accent-hover); }
+  .iconCell:hover{ background: var(--hover-bg); color: var(--hover-text); }
   .iconCell svg{ width: 24px; height: 24px; }
   .iconCell .nm{ font-size: 11px; color: var(--text-muted); font-family: var(--auror-mono); }
 
@@ -255,9 +255,9 @@
   }
   .toolIconDemo:hover{ transform: translateY(-1px); box-shadow: var(--shadow-sm); }
   .toolIconDemo.active{
-    background: var(--accent-soft);
-    border-color: var(--accent-ring);
-    color: var(--accent-hover);
+    background: var(--selected-bg);
+    border-color: var(--selected-bg);
+    color: var(--selected-text);
   }
   .toolIconDemo svg{ width: 20px; height: 20px; }
   .toolSepDemo{ width: 36px; height: 1px; background: var(--border); margin: 4px 0; }
@@ -270,7 +270,7 @@
     border: 1px solid var(--border-soft); border-radius: var(--auror-r);
     background: var(--surface-raised);
   }
-  .layerItemDemo.isActive .layerName{ background: var(--accent-soft); }
+  .layerItemDemo.isActive .layerName{ background: var(--selected-bg); color: var(--selected-text); }
   .layerItemDemo.isHidden .layerName{ opacity: .55; }
   .layerLeft{ display: flex; align-items: center; gap: 8px; }
   .colorDot{ width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.08); }
@@ -389,7 +389,7 @@
     padding: 8px 10px; border-radius: var(--auror-r);
     cursor: pointer; font-size: 13px; font-family: inherit;
   }
-  .inspectorTab.active{ color: var(--text); background: var(--accent-soft); font-weight: 600; }
+  .inspectorTab.active{ color: var(--selected-text); background: var(--selected-bg); font-weight: 600; }
   .inspectorCard{
     border: 1px solid var(--border);
     border-radius: var(--auror-r);
@@ -437,7 +437,7 @@
     display: flex; align-items: center; gap: 10px;
     font-family: inherit;
   }
-  .ctxDemo button:hover{ background: var(--surface-sunken); }
+  .ctxDemo button:hover{ background: var(--hover-bg); color: var(--hover-text); }
   .ctxDemo .ctxSep{ height: 1px; margin: 6px 6px; background: var(--border-strong); }
 
   /* ---- CANVAS sample ---- */
@@ -1019,7 +1019,7 @@
     /* E-ink has no accent to fill with — the block becomes an outline, and
        the label comes back from under the fill. */
     [data-theme="eink"] .motionDemo{ background: #fff; color: #000; box-shadow: inset 0 0 0 2px #000; }
-    [data-theme="eink"] .tokenCell:hover .motionDemo{ background: #ededed; }
+    [data-theme="eink"] .tokenCell:hover .motionDemo{ background: #000; }
     /* easing-curve plot */
     .tokenCell .demo.easeDemo{ display: grid; place-items: center; }
     .easeCurve{ height: 54px; width: auto; overflow: visible; }

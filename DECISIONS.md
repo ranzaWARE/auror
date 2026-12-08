@@ -175,3 +175,14 @@ system. Everything is additive; no existing class or token changes.
 - **44px where there is a finger.** Raptor runs on phones; 32px controls
   got missed. Sizes grow only under `pointer: coarse`, so the dense
   desktop drawing UI keeps its density.
+
+## Hover and selection are solid
+
+No tinted or translucent hover, no `-soft` or `color-mix` selection.
+Hover is a solid fill with contrasting text (`--hover-bg` / `--hover-text`,
+amber with ink). Selected or current is ink with light text
+(`--selected-bg` / `--selected-text`). Danger hover is solid red with white
+text. In e-ink both are black with white. A faint tint looked like a smudge
+in Raptor's command palette and disappears on a dim screen; a solid fill
+reads at a glance in every theme. `-soft` tokens stay for static wells and
+badges, never for a state.
