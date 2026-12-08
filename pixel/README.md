@@ -29,6 +29,34 @@ Perché 32 e 64: sul telefono l'icona è 48 dp con una zona sicura di circa
 pixel; oltre diventa una macchia. Una mascotte occupa 150–300 dp, e a 64
 c'è spazio per cresta, occhio e artigli.
 
+## Pose base di ogni mascotte
+
+Ogni app-dinosauro ha un'icona e una mascotte con queste cinque pose, ognuna
+legata a uno stato dell'app. Nomi dei file: `<app>-<posa>`.
+
+| Posa | Quando si vede | Animazione |
+| --- | --- | --- |
+| `aspetta` | home, attesa lunga | respira, sbatte gli occhi, muove la coda |
+| `muove` | sincronizzazione, caricamento | corre (o vola, per Quetza), in loop |
+| `dorme` | niente da fare, stato vuoto, offline | respiro lento, Z nel colore d'accento |
+| `festeggia` | lavoro finito, successo | ruggito, cuore o salto, una volta |
+| `saluta` | primo avvio, login | entra, si ferma e saluta, una volta |
+
+## Cosa c'è e cosa manca
+
+| App | Animale | Icona 32 | aspetta | muove | dorme | festeggia | saluta |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Raptor | Velociraptor | ✅ impronta | ✅ | ✅ corre | ✅ | ✅ ruggisce | ✅ corre, frena, ruggisce |
+| Mimus | Gallimimus | ⚠️ 40, pieno | ❌ | ✅ corre | ✅ | ✅ cuore | ❌ |
+| Quetza | Quetzalcoatlus | ⚠️ 54, pieno | ❌ | ✅ vola | ❌ | ❌ | ✅ «HI» |
+| Stego | Stegosauro | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Tanys | Tanystropheus | ❌ lettera T | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+⚠️ = c'è ma non rispetta la regola. Le mascotte di Mimus e Quetza sono a
+pixel pieni senza spazio e più strette di 64: vanno portate alla regola
+come è stato fatto per Raptor. Auror e Auror TV non sono dinosauri:
+Auror TV usa Mimus come mascotte.
+
 ## Come si usa
 
 Uno sprite è un file di testo in `sprites/`: `X` = pixel acceso, qualsiasi
