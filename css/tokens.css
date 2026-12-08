@@ -175,6 +175,10 @@
   --record:             var(--auror-record);
   --record-fg:          #ffffff;
 
+  /* Kicker — small uppercase section labels. Amber itself is too light to
+     read as text on white, so labels use a darker amber (from Raptor). */
+  --kick:               #a86b00;
+
   /* Effects */
   --shadow-sm:          var(--auror-shadow-sm);
   --shadow-md:          var(--auror-shadow-md);
@@ -289,6 +293,8 @@
   --accent-tint:        rgba(245,160,0,.10);
   --accent-ring:        rgba(245,160,0,.55);
 
+  --kick:               #f5a000;
+
   /* Inverse stays dark — same values, but borders pop a little more */
   --inverse-surface:    #0a121a;
   --inverse-border:     rgba(255,255,255,.08);
@@ -373,6 +379,8 @@
 
   --record:             #000;
   --record-fg:          #ffffff;
+
+  --kick:               #000;
 
   --inverse-surface:    #000;
   --inverse-border:     #ffffff;

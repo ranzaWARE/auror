@@ -236,6 +236,13 @@
       'lbl.toast': 'Toast — già fatto, niente da decidere',
       'lbl.modal': 'Modale — l’app non può proseguire senza risposta',
       'lbl.empty': 'Stato vuoto — dove starebbe il contenuto',
+      'card.planning': 'Pianificazione',
+      'card.planning.m': 'Task, eventi e sveglie in una lista sola · da Raptor',
+      'lbl.chips': 'Chip — filtri e scelte rapide, lo stato si vede',
+      'lbl.entries': 'Voci di calendario — forma e icona a sinistra dicono il tipo',
+      'lbl.due': 'Scadenza — neutra finché non conta',
+      'lbl.scope': 'Elementi ricorrenti — solo questo o tutta la serie',
+      'lbl.undo': 'Elimina con Annulla — fai subito, offri il ritorno',
       'empty.projects': 'Nessun progetto',
       'empty.projects.body': 'I progetti che crei compaiono qui. Puoi iniziare da un foglio vuoto o importare un file esistente.'
     },
@@ -456,6 +463,13 @@
       'lbl.toast': 'Toast — already done, nothing to decide',
       'lbl.modal': 'Modal — the app cannot proceed without an answer',
       'lbl.empty': 'Empty state — where the content would be',
+      'card.planning': 'Planning',
+      'card.planning.m': 'Tasks, events and alarms in one list · from Raptor',
+      'lbl.chips': 'Chip — filters and quick picks, state you can see',
+      'lbl.entries': 'Calendar entries — shape and a left icon tell the kind',
+      'lbl.due': 'Due flag — neutral until it matters',
+      'lbl.scope': 'Recurring items — just this one or the whole series',
+      'lbl.undo': 'Delete with Undo — act now, offer the way back',
       'empty.projects': 'No projects yet',
       'empty.projects.body': 'Projects you create show up here. Start from a blank sheet or import an existing file.'
     }

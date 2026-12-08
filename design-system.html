@@ -1487,6 +1487,60 @@
       </div>
     </div>
 
+    <!-- PLANNING (from Raptor) -->
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="cardHeader"><h3 data-i18n="card.planning">Planning</h3><span class="small" data-i18n="card.planning.m">Tasks, events and alarms in one list · from Raptor</span></div>
+      <div class="cardBody" style="display: grid; gap: 22px;">
+
+        <div>
+          <div style="display: flex; gap: 20px; margin-bottom: 14px;"><span class="aurorKicker">Oggi</span><span class="aurorKicker aurorKicker--late">In ritardo</span><span class="aurorKicker aurorKicker--muted">Fatti</span></div>
+          <span class="aurorLabel" data-i18n="lbl.chips">Chip — filters and quick picks, state you can see</span>
+          <div class="aurorChipRow">
+            <button class="aurorChip" type="button" aria-pressed="true">Tutti</button>
+            <button class="aurorChip" type="button" aria-pressed="false"><span class="chipDot" style="--c: var(--auror-river);"></span>Lavoro</button>
+            <button class="aurorChip" type="button" aria-pressed="false"><span class="chipDot" style="--c: var(--auror-fern);"></span>Casa</button>
+            <button class="aurorChip aurorChip--saved" type="button" aria-pressed="false">Urgenti questa settimana<span class="chipX">×</span></button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;">
+          <div>
+            <span class="aurorLabel" data-i18n="lbl.entries">Calendar entries — shape and a left icon tell the kind</span>
+            <div style="width: 180px; padding: 6px 5px; display: grid; gap: 3px; border: 1px solid var(--border-soft); border-radius: var(--auror-r); background: var(--surface-raised);">
+              <button class="aurorEntry aurorEntry--alarm" type="button"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="tm">06:45</span>Sveglia</button>
+              <button class="aurorEntry aurorEntry--event" type="button" style="--c: var(--auror-river);"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span class="tm">09:30</span>Riunione cantiere</button>
+              <button class="aurorEntry" type="button" style="--c: var(--auror-fern);"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Rilievo capannone B</button>
+              <button class="aurorEntry aurorEntry--done" type="button"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Ordinare toner</button>
+            </div>
+            <p class="small" style="margin: 10px 0 0;">Task a pillola, evento squadrato, sveglia invertita. L’icona sta sempre a sinistra, così la colonna si legge dall’alto in basso.</p>
+          </div>
+          <div>
+            <span class="aurorLabel" data-i18n="lbl.due">Due flag — neutral until it matters</span>
+            <div style="display: grid; gap: 8px;">
+              <span class="dueFlag"><svg viewBox="0 0 24 24"><path d="M4 22V4"></path><path d="M4 4h13l-2 4 2 4H4"></path></svg>entro lun 14</span>
+              <span class="dueFlag dueFlag--soon"><svg viewBox="0 0 24 24"><path d="M4 22V4"></path><path d="M4 4h13l-2 4 2 4H4"></path></svg>entro domani</span>
+              <span class="dueFlag dueFlag--late"><svg viewBox="0 0 24 24"><path d="M4 22V4"></path><path d="M4 4h13l-2 4 2 4H4"></path></svg>scaduto ieri</span>
+            </div>
+            <p class="small" style="margin: 10px 0 0;">La scadenza (entro quando) è separata dal giorno in cui si fa. Arancio entro 48 h, rosso dopo.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;">
+          <div>
+            <span class="aurorLabel" data-i18n="lbl.scope">Recurring items — just this one or the whole series</span>
+            <button class="aurorBtn danger" type="button" id="demoScope">Elimina sveglia ripetuta</button>
+            <p class="small" style="margin: 10px 0 0;"><code class="codeInline">AurorModal.choose()</code> — le due risposte sono pari, impilate; prima quella stretta.</p>
+          </div>
+          <div>
+            <span class="aurorLabel" data-i18n="lbl.undo">Delete with Undo — act now, offer the way back</span>
+            <button class="aurorBtn" type="button" id="demoUndo">Elimina task</button>
+            <p class="small" style="margin: 10px 0 0;"><code class="codeInline">AurorToast.undo()</code> — per una cancellazione singola niente modale: si fa subito e si offre Annulla.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
     <!-- STATUSBAR -->
     <div class="card" style="margin-bottom: 16px;">
       <div class="cardHeader"><h3 data-i18n="card.statusBar">Status bar &amp; command field</h3><span class="small" data-i18n="card.statusBar.m">Bottom of the workspace · always visible</span></div>
@@ -1889,6 +1943,28 @@
       AurorToast.show({ message: 'Livello eliminato', action: 'Annulla', onAction: function(){
         AurorToast.show({ message: 'Ripristinato', tone: 'success' });
       }});
+    });
+    var sc = document.getElementById('demoScope');
+    if(sc) sc.addEventListener('click', function(){
+      AurorModal.choose({
+        title: 'Eliminare la sveglia delle 06:45?',
+        message: 'Suona dal lunedì al venerdì.',
+        options: [
+          { label: 'Solo domani', value: 'one', tone: 'danger' },
+          { label: 'Tutta la serie', value: 'all', tone: 'danger' }
+        ]
+      }).then(function(v){
+        if(v === 'one') AurorToast.undo('Saltata domani', function(){});
+        if(v === 'all') AurorToast.undo('Sveglia eliminata', function(){});
+      });
+    });
+    var ud = document.getElementById('demoUndo');
+    if(ud) ud.addEventListener('click', function(){
+      AurorToast.undo('Task eliminato', function(){ AurorToast.show({ message: 'Ripristinato', tone: 'success' }); });
+    });
+    document.addEventListener('click', function(e){
+      var ch = e.target.closest('.aurorChipRow .aurorChip');
+      if(ch) ch.setAttribute('aria-pressed', ch.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     });
     var c = document.getElementById('demoModalConfirm');
     if(c) c.addEventListener('click', function(){

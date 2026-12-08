@@ -16,6 +16,8 @@ every edge is black.
 Not every part of the system is a React component yet. The shared stylesheet
 also carries the header and nav drawer, the floating audio bar, tags, the
 stacked-table treatment for narrow screens, modal, toast and empty state.
+Planning patterns from Raptor: kicker labels, chips, calendar entries
+(task / event / alarm), due flags, scope choice for recurring items.
 
 ## Behaviour
 
@@ -25,7 +27,8 @@ stacked-table treatment for narrow screens, modal, toast and empty state.
   carry yet) and the `data-i18n` / `-placeholder` / `-title` resolver.
   `AurorI18n.todo()` lists what still needs an English string.
 - `js/audio-bar.js` — drag and width-resize for the floating audio bar.
-- `js/overlays.js` — modal focus trap and the toast stack.
+- `js/overlays.js` — modal focus trap, `AurorModal.choose()` for
+  multi-answer questions, the toast stack and `AurorToast.undo()`.
 
 ## Type
 

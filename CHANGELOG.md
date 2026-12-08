@@ -57,7 +57,22 @@ timers. Both self-hosted, SIL OFL.
   own step buttons. The native spinner is tiny, hover-only, and lands on top
   of a unit suffix.
 
+- Planning patterns from Raptor, all additive:
+  - `--kick` token — darker amber for small uppercase labels (light
+    `#a86b00`, dark `#f5a000`, e-ink black) and `.aurorKicker`
+    (`--late`, `--muted`).
+  - `.aurorChip` / `.aurorChipRow` — toggle chips with `aria-pressed`,
+    `--lg`, `--saved`, `.chipDot`, `.chipX`.
+  - `.aurorEntry` — calendar/agenda line: task pill, `--event` square,
+    `--alarm` inverse, icon on the left, `--done`, multi-day `.cont`/`.more`.
+  - `.dueFlag` (`--soon`, `--late`) — deadline flag, icon plus text.
+  - `AurorModal.choose()` + `.modalFoot--choice` — "solo questo / tutta la
+    serie / annulla" for recurring items. Returns a Promise.
+  - `AurorToast.undo(message, onUndo)` — shorthand for delete-with-undo.
+
 ### Fixed
+- `js/overlays.js` header listed `AurorModal.confirm()`, which never
+  existed. Now documents `choose()`.
 - Switch thumb travel is a transform instead of a change of `left`. Layout
   offsets round per element, so at fractional device-pixel ratios the 3px
   gap survived on some rows and collapsed on others.

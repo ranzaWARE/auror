@@ -822,3 +822,123 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 [data-theme="eink"] .aurorNotice{ background: #fff; color: #000; border: 2px solid #000; }
 [data-theme="eink"] .aurorNotice strong{ color: #000; }
 [data-theme="eink"] .aurorNotice a{ color: #000; }
+
+/* =====================================================================
+   Planning patterns — learned in Raptor (ranzaWARE/raptor), where tasks,
+   events and alarms share one list and one calendar. All additions: no
+   existing class changes meaning.
+   ===================================================================== */
+
+/* ---- Kicker (.aurorKicker) -------------------------------------------
+   Small uppercase label above a group: "OGGI", "IN RITARDO". The square
+   is the accent; the text is --kick, a darker amber that reads on white. */
+.aurorKicker{
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: var(--auror-fs-12); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--kick);
+}
+.aurorKicker::before{
+  content: ""; width: 8px; height: 8px; border-radius: 2px; flex: none;
+  background: var(--accent);
+}
+.aurorKicker--late{ color: var(--danger); }
+.aurorKicker--late::before{ background: var(--danger); }
+.aurorKicker--muted{ color: var(--text-muted); }
+.aurorKicker--muted::before{ background: var(--text-muted); }
+
+/* ---- Chip (.aurorChip) -----------------------------------------------
+   A toggle you can see the state of: filters, quick choices ("tra 10
+   min", "domani"), saved views. Pressed is solid --text, not amber, so a
+   row of chips never competes with the one primary button on screen.
+     <button class="aurorChip" aria-pressed="false">Oggi</button> */
+.aurorChip{
+  flex: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 32px; padding: 0 12px;
+  font: inherit; font-size: 13px; font-weight: 500;
+  color: var(--text); background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--auror-r);
+  cursor: pointer;
+  transition: background var(--auror-dur-base) var(--auror-ease);
+}
+.aurorChip:hover{ background: var(--surface-sunken); }
+.aurorChip[aria-pressed="true"]{
+  background: var(--text); border-color: var(--text);
+  color: var(--surface-raised); font-weight: 600;
+}
+.aurorChip--lg{ min-height: 40px; padding: 0 14px; font-size: 14px; }
+.aurorChip--saved{ border-style: dashed; }
+.aurorChip .chipDot{ width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c, var(--text-muted)); }
+.aurorChip .chipX{ opacity: .6; margin-left: 2px; }
+.aurorChipRow{ display: flex; flex-wrap: wrap; gap: 6px; }
+.aurorChipRow--scroll{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+
+/* ---- Calendar entry (.aurorEntry) ------------------------------------
+   One line in a day cell or agenda. The kind is told twice, so it holds
+   in e-ink and for colour-blind users: by shape (task = pill, event =
+   square, alarm = inverse) and by an icon on the LEFT (check, calendar,
+   bell). Colour is the project's own, via --c.
+     <button class="aurorEntry aurorEntry--event" style="--c:#2f6f9f">
+       <svg>…</svg><span class="tm">09:30</span>Riunione</button> */
+.aurorEntry{
+  display: flex; align-items: center; gap: 4px;
+  width: 100%; min-width: 0;
+  padding: 2px 6px;
+  font: inherit; font-size: 11px; font-weight: 500; line-height: 1.35;
+  text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--text);
+  background: color-mix(in srgb, var(--c, var(--text-muted)) 16%, var(--surface-raised));
+  border: 0; border-left: 3px solid var(--c, var(--text-muted));
+  border-radius: 999px;
+  cursor: pointer;
+}
+.aurorEntry > svg{
+  width: 12px; height: 12px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  opacity: .9;
+}
+.aurorEntry .tm{ font-family: var(--auror-mono); font-size: 10px; color: var(--text-secondary); flex: none; }
+.aurorEntry--event{ border-radius: 4px; background: var(--c, var(--text-muted)); border-left: 0; color: var(--text-on-inverse); }
+.aurorEntry--event .tm{ color: inherit; opacity: .85; }
+.aurorEntry--alarm{ border-radius: 4px; background: var(--inverse-surface); border-left: 0; color: var(--inverse-text); }
+.aurorEntry--alarm .tm{ color: inherit; }
+.aurorEntry--done{ text-decoration: line-through; color: var(--text-muted); }
+/* A multi-day event is one bar: the continuation loses the gap and the
+   rounded edge on the side it continues from. */
+.aurorEntry--event.cont{ margin-left: -5px; width: calc(100% + 5px); border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.aurorEntry--event.more{ margin-right: -5px; width: calc(100% + 5px); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+/* ---- Due flag (.dueFlag) ---------------------------------------------
+   "Entro quando" — a deadline, kept apart from the day the work is
+   planned for. Neutral until it matters: warn when due within 48h,
+   danger once past. Icon + text, never colour alone.
+     <span class="dueFlag dueFlag--soon"><svg>…flag…</svg>entro ven</span> */
+.dueFlag{
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--text-muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.dueFlag svg{ width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dueFlag--soon{ color: var(--warn); font-weight: 700; }
+.dueFlag--late{ color: var(--danger); font-weight: 700; }
+.dueFlag--late svg{ fill: currentColor; }
+
+/* ---- Scope choice (.modalFoot--choice) -------------------------------
+   Deleting or editing one occurrence of something that repeats asks
+   which one: "Solo oggi" / "Tutta la serie" / "Annulla". The two answers
+   are peers, so they stack full-width instead of sitting as a
+   cancel/confirm pair; the narrow scope comes first because it is the
+   one people mean most of the time. Built by AurorModal.choose(). */
+.aurorModal .modalFoot--choice{ flex-direction: column; align-items: stretch; }
+.aurorModal .modalFoot--choice .aurorBtn{ justify-content: center; }
+.aurorModal .modalFoot--choice .aurorBtn:last-child{ border-color: transparent; background: transparent; }
+.aurorModal .modalFoot--choice .aurorBtn:last-child:hover{ background: var(--surface-sunken); }
+
+/* E-ink: shape and icon already carry the kind; fills go flat. Tokens
+   only — in e-ink they already resolve to black and white. */
+[data-theme="eink"] .aurorEntry{ background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-strong); }
+[data-theme="eink"] .aurorEntry--event,
+[data-theme="eink"] .aurorEntry--alarm{ background: var(--text); color: var(--surface-raised); }
+[data-theme="eink"] .aurorEntry .tm{ color: inherit; }
