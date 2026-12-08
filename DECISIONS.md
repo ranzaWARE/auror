@@ -131,3 +131,20 @@ for anything that has to line up. Both self-hosted from `fonts/`, both OFL.
 - **Axes.** Space Grotesk carries `wght 300–700` and no optical size, so the
   type specimen's `opsz` slider is gone and the weight range is capped to what
   the file holds.
+
+## Coloured items are filled chips
+
+Date: 2026-12-08 · from Raptor's month calendar.
+
+- **Decision.** An item that carries a user colour (a calendar entry, a
+  project or layer label) is a rounded rectangle filled with that colour.
+  The text is white or ink, whichever has the higher WCAG contrast against
+  the fill (`js/ink.js`).
+- **Rejected.** A 16 % tint of the colour with a 3px stripe of it on the
+  left. At 12px the stripe reads as a border, the tint washes the colour out,
+  and two projects with near hues become hard to tell apart.
+- **Ink is fixed.** `--ink-on-light` stays #111827 in the dark theme too: it
+  sits on the chip's colour, not on the page, so it must not flip.
+- **Hover** brightens the fill (`filter`), it does not add a stroke or move
+  the text. E-ink drops the colour: chips are solid `--text` with
+  `--surface-raised` text.

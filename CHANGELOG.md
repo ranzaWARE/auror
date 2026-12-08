@@ -50,6 +50,10 @@ timers. Both self-hosted, SIL OFL.
 ## Unreleased
 
 ### Added
+- `.dsChip` (+ `--onDark` / `--onLight`) and `js/ink.js` — coloured items
+  are filled chips with white or ink text by contrast. Tokens
+  `--ink-on-dark`, `--ink-on-light`. If an app draws calendar entries or
+  colour labels as a tint with a left stripe, switch them to `.dsChip`.
 - `js/i18n.js` — the string table the Voice section always documented, now
   real. IT default, EN equal, `data-i18n` / `-placeholder` / `-title`
   resolved on load, choice persisted and shared across open pages.

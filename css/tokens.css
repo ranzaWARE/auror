@@ -155,6 +155,9 @@
   --text-muted:         var(--auror-muted);       /* meta, helper, captions */
   --text-on-accent:     var(--auror-ink);         /* sits on amber */
   --text-on-inverse:    #fff;                     /* sits on dark sb */
+  --ink-on-dark:        #fff;                     /* text on a solid chip of a dark colour */
+  --ink-on-light:       #111827;                  /* text on a solid chip of a light colour —
+                                                     fixed, it does not flip with the theme */
 
   /* Accent */
   --accent:             var(--auror-brand);
