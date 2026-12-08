@@ -55,14 +55,26 @@ In pagina:
 | --- | --- | --- | --- | --- |
 | `raptor-impronta` | Raptor | icona | 25 × 28 | ok, è l'icona in uso |
 | `raptor-piumato-64` | Raptor | mascotte | 64 × 40 | ok |
-| `raptor-corre` `-aspetta` `-frena` `-ruggisce` | Raptor | mascotte | 50 × 33–34 | larga 50, non 64 |
-| `raptor-dorme` | Raptor | mascotte | 48 × 10 | larga 48, non 64 |
+| `raptor-corre` `-aspetta` `-frena` `-ruggisce` | Raptor | mascotte | 64 × 42–43 | ok, portate a 64 |
+| `raptor-dorme` | Raptor | mascotte | 62 × 13 | ok, stessa scala delle altre pose (sdraiato è più corto) |
 | `mimus-tv` | Auror TV | mascotte | 48 × 36 | larga 48, non 64 |
 | `mimus` | Mimus | icona | 40 × 30 | oltre 32, stile pieno senza spazi |
 | `quetza` | Quetza | icona | 54 × 21 | oltre 32, stile pieno senza spazi |
 
-Le pose di Raptor sono estratte dal primo fotogramma delle GIF in
-`raptor/backend/public/img/raptor/`, Mimus TV dalla GIF di Auror TV,
-Mimus e Quetza dai loro `make-icon.py`, l'impronta da
-`raptor/scripts/make-icon.py`, il raptor piumato da
-`raptor-64-pixel.json`.
+### Mascotte di Raptor a 64
+
+Le cinque pose sono la mascotte già in app (larga 50), portata a 64 con la
+stessa scala per tutte, così cambiando posa non cambia la misura. Ogni
+pixel pieno si allarga col vicino più prossimo; i dettagli sottili (cresta,
+denti, frange della coda) restano di un pixel, così non si ingrossano.
+
+`gif/raptor-<posa>-chiaro.gif` e `-scuro.gif` hanno tutti i fotogrammi e
+gli stessi tempi delle originali, con cella di 8 px e 1 px di spazio
+(1/8). Gli accenti, cioè le Z del sonno e il ruggito ambra, restano nel
+loro colore. In pagina si mostrano a metà (larghe circa 256 px), così
+sugli schermi ad alta densità ogni pixel è netto. Le GIF di Raptor in app
+non sono state toccate.
+
+Le altre fonti: Mimus TV dalla GIF di Auror TV, Mimus e Quetza dai loro
+`make-icon.py`, l'impronta da `raptor/scripts/make-icon.py`, il raptor
+piumato da `raptor-64-pixel.json`.

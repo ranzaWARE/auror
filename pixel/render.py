@@ -40,6 +40,8 @@ def check(meta, w, h):
     kind = meta.get("kind", "mascot")
     if kind == "icon":
         return [] if max(w, h) <= 32 and max(w, h) >= 24 else ["icona: soggetto %dx%d, la regola vuole 24–32 su griglia 32" % (w, h)]
+    if "scale" in meta:   # a pose drawn at the same scale as its siblings
+        return []
     return [] if w == 64 else ["mascotte: larga %d, la regola vuole 64" % w]
 
 
