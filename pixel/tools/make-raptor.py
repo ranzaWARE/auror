@@ -15,7 +15,9 @@ dorme e una posa nuova: sulla schiena, zampe in aria, la testa dell'app a
 bocca aperta capovolta, coda verso l'alto, Z che escono dalla bocca.
 saluta = l'ingresso dell'app: corre, frena, ruggisce.
 
-Uso: python3 pixel/tools/make-raptor.py <percorso di raptor>"""
+Uso: python3 pixel/tools/make-raptor.py <percorso di raptor>
+     python3 pixel/tools/make-raptor.py <percorso di raptor> --app [cartella]
+       scrive le GIF nel formato dell'app (di base: backend/public/img/raptor)"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -280,6 +282,67 @@ def dorme(theme):
     y0 = np.where(allm.any(1))[0].min(); x1 = np.where(allm.any(0))[0].max() + 1
     frames = [{c: m[y0:, :x1] for c, m in f.items()} for f in frames]
     return frames, frames[0][ink].shape, ms
+
+
+def save_app_gif(frames, path, durations, cols, rows, cell=4, gap=1):
+    """Formato dell'app Raptor: cella 4 px con 1 px di spazio, tela fissa, sfondo trasparente."""
+    colours = sorted({c for f in frames for c in f.values()})
+    palette = [0, 0, 0] + [v for c in colours for v in c]
+    idx = {c: k + 1 for k, c in enumerate(colours)}
+    imgs = []
+    for f in frames:
+        im = Image.new('P', (cols * cell, rows * cell), 0)
+        im.putpalette(palette + [0] * (768 - len(palette)))
+        for (x, y), c in f.items():
+            if 0 <= x < cols and 0 <= y < rows:
+                im.paste(idx[c], (x * cell, y * cell, x * cell + cell - gap, y * cell + cell - gap))
+        imgs.append(im)
+    imgs[0].save(path, save_all=True, append_images=imgs[1:], duration=durations, loop=0,
+                 disposal=2, transparency=0, optimize=False)
+
+
+def app_export(dest):
+    """GIF per l'app Raptor (backend/public/img/raptor), stessi nomi e stessa tela
+    delle originali: 63x38 celle in piedi, 63x27 dorme. Una sola scelta di colonne
+    per tutte le pose in piedi, cosi nell'ingresso (corre, frena, ruggisce,
+    aspetta) il Raptor non salta di un pixel tra una fase e l'altra."""
+    for theme in ('chiaro', 'scuro'):
+        ink = INK[theme]
+        poses = ['corre', 'frena', 'ruggisce', 'aspetta']
+        allf, spans, durs = [], [], []
+        for s in poses:
+            f, m = read(s, theme)
+            spans.append((len(allf), len(allf) + len(f))); durs.append(m)
+            allf += [fix(fr, ink) for fr in f]
+        allf = drop(allf, ink, 5)
+        xs = [x for f in allf for (x, y), c in f.items() if c == ink]
+        ys = [y for f in allf for (x, y), c in f.items() if c == ink]
+        dx = 1 - min(xs); dy = 36 - max(ys)   # coda a colonna 1, piedi alla riga 36 come prima
+        for s, (a, b), m in zip(poses, spans, durs):
+            fr = [{(x + dx, y + dy): c for (x, y), c in f.items()} for f in allf[a:b]]
+            save_app_gif(fr, os.path.join(dest, 'raptor-%s-%s.gif' % (s, theme)), m, 63, 38)
+        # dorme: tela 63x27, schiena a terra sulla riga 25, Z dell'app al loro posto
+        im = Image.open(os.path.join(SRC, 'raptor-dorme-%s.gif' % theme))
+        fr, ms = [], []
+        for i in range(im.n_frames):
+            im.seek(i); A = np.array(im.convert('RGBA'))[1::4, 1::4]
+            ms.append(im.info.get('duration', 700))
+            M = sleeper(theme, i % 2)
+            yy, xx = np.where(M)
+            ox, oy = 1 - xx.min(), 25 - yy.max()
+            g = {(x + ox, y + oy): ink for y, x in zip(yy, xx)}
+            for y, x in zip(*np.where(A[..., 3] > 0)):
+                c = tuple(int(v) for v in A[y, x, :3])
+                if c != ink:
+                    g[(x, y)] = c
+            fr.append(g)
+        save_app_gif(fr, os.path.join(dest, 'raptor-dorme-%s.gif' % theme), ms, 63, 27)
+    print('GIF dell\'app scritte in', dest)
+
+
+if len(sys.argv) > 2 and sys.argv[2] == '--app':
+    app_export(sys.argv[3] if len(sys.argv) > 3 else SRC)
+    sys.exit(0)
 
 
 POSES = {'aspetta': ['aspetta'], 'muove': ['corre'], 'festeggia': ['ruggisce'],

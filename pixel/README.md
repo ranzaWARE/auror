@@ -71,6 +71,7 @@ zampe in aria e la testa dell'app capovolta, a bocca aperta.
 | Generatore | Parte da |
 | --- | --- |
 | `tools/make-raptor.py <raptor>` | GIF della mascotte in app, larga 50, con le correzioni |
+| `tools/make-raptor.py <raptor> --app` | le stesse pose nel formato dell'app Raptor (cella 4, tela 63×38), da copiare in `backend/public/img/raptor` |
 | `tools/make-mimus.py <auror-tv>` | Mimus 2.0 di `scripts/auror-mimus-music.py`, largo 48, com'è |
 | `tools/make-quetza.py <quetza> <auror-tv>` | `docs/make-icon.py` di Quetza, largo 54 |
 | `tools/make-icons.py` | icone attuali di Mimus (40) e Quetza (54), rimpicciolite a 32 |
