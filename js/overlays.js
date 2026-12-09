@@ -1,6 +1,8 @@
 /* AUROR — overlays: modal + toast.
-   AurorModal.open(id) / .close(id) / .confirm({...})
+   AurorModal.open(id) / .close(id)
+   AurorModal.choose({ title, message, options, cancel }) -> Promise<value|null>
    AurorToast.show({ message, tone, action, onAction, duration })
+   AurorToast.undo(message, onUndo)
 
    The modal traps focus and restores it on close, because a dialog the
    keyboard can walk out of is not a dialog. Esc and scrim clicks close it
@@ -70,7 +72,63 @@
     if (c) { var m = c.closest('.aurorModal'); if (m) close(m); }
   });
 
-  global.AurorModal = { open: open, close: close };
+  /* choose — a question with more than two answers, built on the fly.
+     Made for recurring items (from Raptor): "Solo oggi" / "Tutta la
+     serie" / "Annulla". Resolves with the picked option's value, or null
+     on cancel, Esc or scrim. Options: [{ label, value, tone }], tone
+     'danger' | 'primary' | undefined. */
+  var chooseSeq = 0;
+  function choose(opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      var id = 'aurorChoose' + (++chooseSeq);
+      var el = document.createElement('div');
+      el.className = 'aurorModal';
+      el.id = id;
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-labelledby', id + 'T');
+      var head = document.createElement('div');
+      head.className = 'modalHead';
+      var wrap = document.createElement('div');
+      var h = document.createElement('h3');
+      h.id = id + 'T';
+      h.textContent = opts.title || '';
+      wrap.appendChild(h);
+      if (opts.message) { var p = document.createElement('p'); p.textContent = opts.message; wrap.appendChild(p); }
+      head.appendChild(wrap);
+      var foot = document.createElement('div');
+      foot.className = 'modalFoot modalFoot--choice';
+      var done = false;
+      function finish(v) {
+        if (done) return;
+        done = true;
+        obs.disconnect();
+        close(el);
+        el.remove();
+        var s = document.querySelector('.aurorScrim[data-for="' + id + '"]');
+        if (s) s.remove();
+        resolve(v);
+      }
+      (opts.options || []).concat([{ label: opts.cancel || 'Annulla', value: null }]).forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'aurorBtn' + (o.tone ? ' ' + o.tone : '');
+        b.textContent = o.label;
+        b.addEventListener('click', function () { finish(o.value === undefined ? null : o.value); });
+        foot.appendChild(b);
+      });
+      el.appendChild(head);
+      el.appendChild(foot);
+      document.body.appendChild(el);
+      // Esc and scrim go through close(); watch for that and resolve null.
+      var obs = new MutationObserver(function () { if (!el.hasAttribute('data-open')) finish(null); });
+      open(el);
+      obs.observe(el, { attributes: true, attributeFilter: ['data-open'] });
+    });
+  }
+
+  global.AurorModal = { open: open, close: close, choose: choose };
 
   /* ---- Toast ---- */
   var ICONS = {
@@ -124,5 +182,12 @@
     setTimeout(function () { el.remove(); }, 200);
   }
 
-  global.AurorToast = { show: show, dismiss: dismiss };
+  /* undo — the default answer to a single delete (from Raptor): do it
+     now, offer the way back, ask nothing. Keep the modal for what cannot
+     be undone. */
+  function undo(message, onUndo) {
+    return show({ message: message, action: 'Annulla', onAction: onUndo });
+  }
+
+  global.AurorToast = { show: show, dismiss: dismiss, undo: undo };
 })(window);

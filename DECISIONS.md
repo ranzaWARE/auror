@@ -108,6 +108,22 @@ reworked rather than copied.
 
 ## Typeface
 
+**One font: Space Grotesk**, across the whole interface, figures included.
+Self-hosted from `fonts/`, OFL.
+
+- **One font, not two (December 2026).** Space Mono is gone. Next to Space
+  Grotesk it still read as a second font in the apps (Raptor's alarm and
+  timers, codes in settings), and the rule is one voice. Digits that have to
+  line up use Space Grotesk's own tabular figures, `tnum`, through
+  `--auror-num` (`font-variant-numeric: var(--auror-num)`). Inline code is
+  told apart by weight 600 and a slashed zero instead of a different face.
+  `--auror-mono` stays as an alias of `--auror-font` so nothing breaks.
+  The 39 Google Fonts the type specimen used to load, none of them used,
+  are gone too.
+
+What follows is the original decision, from when Space Mono was still the
+second face.
+
 Inter out, **Space Grotesk** in, across the whole interface; **Space Mono**
 for anything that has to line up. Both self-hosted from `fonts/`, both OFL.
 
@@ -131,3 +147,58 @@ for anything that has to line up. Both self-hosted from `fonts/`, both OFL.
 - **Axes.** Space Grotesk carries `wght 300–700` and no optical size, so the
   type specimen's `opsz` slider is gone and the weight range is capped to what
   the file holds.
+
+## Planning patterns (from Raptor)
+
+Raptor (`ranzaWARE/raptor`) is a task, calendar and alarm app built on
+AUROR. These are the parts that proved themselves there and belong in the
+system. Everything is additive; no existing class or token changes.
+
+- **Undo, not "are you sure?".** Deleting one thing happens at once and a
+  toast offers Annulla for 8s (`AurorToast.undo`). The modal stays for what
+  cannot be undone. A confirm on every delete trains people to click OK
+  without reading.
+- **Recurring items ask which one.** Delete or edit on something that
+  repeats opens a choice: *Solo oggi* / *Tutta la serie* / *Annulla*. The
+  two answers are peers, so they stack full-width rather than sitting as
+  cancel/confirm. The narrow scope goes first: it is what people mean most
+  of the time, and the safer of the two. The label names the occurrence
+  ("Solo domani"), not "solo questo".
+- **Editing is a centred window over everything.** Raptor tried a side
+  panel on wide screens; it competed with the calendar for width and hid
+  under the floating header. The `.aurorModal` already does this right
+  (centred, bottom-docked on a phone), so nothing changed here — this is
+  the record of why not to add a side panel.
+- **The kind is told twice.** Task, event and alarm differ by shape (pill,
+  square, inverse) and by an icon on the left. Colour belongs to the
+  project, so it cannot also carry the kind — and in e-ink there is none.
+- **A deadline is not a date.** "Entro quando" is kept apart from the day
+  the work is planned for, and stays neutral until it matters: warn within
+  48h, danger once past. Flag icon plus text, never colour alone.
+- **`--kick` for labels.** Brand amber is fine as a square or a fill but
+  fails as 12px text on white. Labels use a darker amber; dark mode can use
+  the brand amber itself.
+- **Pressed chips are ink, not amber.** A row of filters must not compete
+  with the one primary button on screen.
+- **One right edge.** When a view drops a column (a board going full
+  width), drop the grid column too, not just its width: a zero-width
+  column still keeps its gap, and the content stops short of the header's
+  edge. Header and content share one edge or the page looks misaligned.
+- **Toast in the middle.** Bottom-right is where nobody looks on a wide
+  monitor, and a missed toast is a missed Annulla. Bottom-centre lands
+  where the eye already is. The action is amber and bold so it reads as a
+  button, not as part of the sentence.
+- **44px where there is a finger.** Raptor runs on phones; 32px controls
+  got missed. Sizes grow only under `pointer: coarse`, so the dense
+  desktop drawing UI keeps its density.
+
+## Hover and selection are solid
+
+No tinted or translucent hover, no `-soft` or `color-mix` selection.
+Hover is a solid fill with contrasting text (`--hover-bg` / `--hover-text`,
+amber with ink). Selected or current is ink with light text
+(`--selected-bg` / `--selected-text`). Danger hover is solid red with white
+text. In e-ink both are black with white. A faint tint looked like a smudge
+in Raptor's command palette and disappears on a dim screen; a solid fill
+reads at a glance in every theme. `-soft` tokens stay for static wells and
+badges, never for a state.

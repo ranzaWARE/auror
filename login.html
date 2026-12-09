@@ -71,7 +71,7 @@
     color: var(--text-muted); cursor: pointer;
     transition: background var(--auror-dur-base) var(--auror-ease), color var(--auror-dur-base) var(--auror-ease);
   }
-  .methodBtn:hover{ color: var(--text); }
+  .methodBtn:hover{ background: var(--hover-bg); color: var(--hover-text); }
   .methodBtn.active{ background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-sm); }
 
   /* ---- Form ---- */
@@ -110,7 +110,7 @@
   .demoHint{ margin-top: 14px; font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.6; }
   .demoHint code{
     background: var(--surface-sunken); border: 1px solid var(--border-soft);
-    padding: 1px 6px; border-radius: 4px; font-family: var(--auror-mono); font-size: 11px;
+    padding: 1px 6px; border-radius: 4px; font-variant-numeric: var(--auror-num); font-size: 11px;
   }
 
   /* ---- Bottom version ---- */

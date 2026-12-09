@@ -19,6 +19,11 @@ body{
   text-rendering: optimizeLegibility;
 }
 a{ color: inherit; }
+/* One font: the browser gives form controls the system font and code a
+   monospace by default. Both inherit here, so every text is Space Grotesk;
+   code keeps its figures in columns instead (--auror-num). */
+button, input, select, textarea{ font-family: inherit; }
+code, kbd, samp, pre{ font-family: inherit; font-size: inherit; font-variant-numeric: var(--auror-num) slashed-zero; }
 
 /* ---- Floating header (.dsHeader family) ------------------------------ */
 .dsHeaderRail{
@@ -141,13 +146,13 @@ a{ color: inherit; }
   transition: background var(--auror-dur-fast) ease, color var(--auror-dur-fast) ease;
 }
 .dsHeader nav a:hover,
-.dsHeader nav button:hover{ background: var(--surface); color: var(--text); }
+.dsHeader nav button:hover{ background: var(--hover-bg); color: var(--hover-text); }
 /* Current section. Set aria-current="page" on the active item — the state
    is in the markup, so assistive tech gets it too, not just the eye. */
 .dsHeader nav a[aria-current="page"],
 .dsHeader nav button[aria-current="page"]{
-  color: var(--text); font-weight: 600;
-  background: var(--accent-soft);
+  color: var(--selected-text); font-weight: 600;
+  background: var(--selected-bg);
 }
 .dsHeaderRight{
   display: flex; align-items: center; gap: 8px; flex-shrink: 0;
@@ -179,7 +184,7 @@ a{ color: inherit; }
   cursor: pointer; flex-shrink: 0;
   transition: background var(--auror-dur-fast) ease, color var(--auror-dur-fast) ease;
 }
-.dsNavToggle:hover{ background: var(--surface); color: var(--text); }
+.dsNavToggle:hover{ background: var(--hover-bg); color: var(--hover-text); }
 .dsNavToggle:focus-visible{ box-shadow: var(--focus-ring); outline: none; }
 .dsNavToggle svg{ width: 16px; height: 16px; }
 .dsNavToggle .ic-close{ display: none; }
@@ -224,7 +229,7 @@ a{ color: inherit; }
   cursor: pointer;
   transition: background var(--auror-dur-fast) ease, color var(--auror-dur-fast) ease, border-color var(--auror-dur-fast) ease;
 }
-.themeToggle:hover, .iconBtn:hover{ background: var(--surface-sunken); color: var(--text); }
+.themeToggle:hover, .iconBtn:hover{ background: var(--hover-bg); border-color: var(--hover-bg); color: var(--hover-text); }
 .themeToggle svg, .iconBtn svg{ width: 16px; height: 16px; }
 .iconBtn--accent{
   background: var(--accent); border-color: var(--accent); color: var(--text-on-accent);
@@ -264,11 +269,11 @@ a{ color: inherit; }
 [data-theme="eink"] .themeToggle:hover,
 [data-theme="eink"] .dsNavToggle:hover,
 [data-theme="eink"] .dsHeader nav a:hover,
-[data-theme="eink"] .dsHeader nav button:hover{ background: #ededed; }
+[data-theme="eink"] .dsHeader nav button:hover{ background: var(--hover-bg); color: var(--hover-text); }
 /* No amber to lean on: the current section inverts. */
 [data-theme="eink"] .dsHeader nav a[aria-current="page"],
 [data-theme="eink"] .dsHeader nav button[aria-current="page"]{ background: #000; color: #fff; }
-[data-theme="eink"] .iconBtn:hover{ background: #ededed; }
+[data-theme="eink"] .iconBtn:hover{ background: var(--hover-bg); color: var(--hover-text); }
 /* The nav only needs an outline when it is a floating drawer; inline in the
    header it is already inside the header's own box. */
 @media (max-width: 1024px){
@@ -307,7 +312,7 @@ a{ color: inherit; }
   transition: transform var(--auror-dur-fast) ease, background var(--auror-dur-base) ease, border-color var(--auror-dur-base) ease;
   font-family: inherit; font-size: 13px;
 }
-.aurorBtn:hover{ background: var(--surface-sunken); }
+.aurorBtn:hover{ background: var(--hover-bg); border-color: var(--hover-bg); color: var(--hover-text); }
 .aurorBtn:active{ transform: translateY(1px); }
 .aurorBtn > svg{ width: 16px; height: 16px; flex: 0 0 auto; }
 .aurorBtn.primary{
@@ -321,7 +326,7 @@ a{ color: inherit; }
   border-color: var(--danger-soft);
   color: var(--danger);
 }
-.aurorBtn.danger:hover{ background: var(--danger-soft); }
+.aurorBtn.danger:hover{ background: var(--danger); border-color: var(--danger); color: var(--danger-hover-text); }
 .aurorBtn.active{
   box-shadow: var(--focus-ring);
   border-color: var(--accent-ring);
@@ -344,7 +349,7 @@ a{ color: inherit; }
   display: grid; place-items: center;
   color: var(--text-secondary);
 }
-.iconBtnSm:hover{ background: var(--surface); }
+.iconBtnSm:hover{ background: var(--hover-bg); color: var(--hover-text); }
 .iconBtnSm svg{ width: 14px; height: 14px; }
 
 /* ---- Form rows and fields -------------------------------------------
@@ -387,11 +392,11 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
   transition: background var(--auror-dur-fast) ease, color var(--auror-dur-fast) ease;
 }
 .inputUnit .stepper button + button{ border-top: 1px solid var(--border); }
-.inputUnit .stepper button:hover{ background: var(--accent-soft); color: var(--text); }
+.inputUnit .stepper button:hover{ background: var(--hover-bg); color: var(--hover-text); }
 .inputUnit .stepper button:active{ background: var(--accent-ring); }
 .inputUnit .stepper svg{ width: 9px; height: 9px; }
 [data-theme="eink"] .inputUnit .stepper button{ background: #fff; color: #000; }
-[data-theme="eink"] .inputUnit .stepper button:hover{ background: #ededed; }
+[data-theme="eink"] .inputUnit .stepper button:hover{ background: var(--hover-bg); color: var(--hover-text); }
 
 /* ---- Inputs / selects ------------------------------------------------ */
 .aurorInput, .aurorSelect{
@@ -421,11 +426,11 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
   background: var(--surface-raised); color: var(--text-secondary);
   display: inline-flex; align-items: center; gap: 6px;
 }
-.dsTag--brand{ background: var(--accent-soft); border-color: var(--accent-ring); color: var(--text); font-weight: 600; }
+.dsTag--brand{ background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); font-weight: 600; }
 .dsTag--ghost{ background: transparent; }
 /* Coordinates and codes read as a tag like any other — only the digits
-   line up, which is what the mono is for. */
-.dsTag--mono{ font-family: var(--auror-mono); font-size: 11px; }
+   line up: tabular figures, same face (--auror-num). */
+.dsTag--mono{ font-variant-numeric: var(--auror-num); font-size: 11px; }
 .badgeSm{
   font-size: 11px; padding: 4px 10px;
   border: 1px solid var(--border); border-radius: var(--auror-r);
@@ -467,17 +472,18 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
   .stackTable td:last-child > *{ justify-content: flex-end; }
 }
 
-/* ---- Inline code in prose — the mono face carries the distinction, so no
-   chip: a run of pills inside a sentence fights the text it explains.
+/* ---- Inline code in prose — one font, so weight carries the distinction,
+   not a chip: a run of pills inside a sentence fights the text it explains.
+   Slashed zero keeps 0 and O apart in codes and hosts.
    .kbd stays for things that really are keys or discrete chips. */
 .codeInline{
-  font-family: var(--auror-mono);
+  font-variant-numeric: var(--auror-num) slashed-zero;
+  font-weight: 600;
   font-size: .92em;
   color: var(--text);
 }
 .kbd{
-  font-family: var(--auror-mono);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--auror-num);
   font-size: 11px;
   padding: 4px 8px;
   border: 1px solid var(--border);
@@ -574,7 +580,7 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
   transition: background var(--auror-dur-base) var(--auror-ease),
               color var(--auror-dur-base) var(--auror-ease);
 }
-.aurorAudioBar .abBtn:hover{ background: color-mix(in srgb, var(--inverse-text) 24%, transparent); }
+.aurorAudioBar .abBtn:hover{ background: var(--hover-bg); color: var(--hover-text); }
 .aurorAudioBar .abBtn svg{ width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .aurorAudioBar .abBtn--fill svg{ fill: currentColor; stroke: none; }
 /* Same footprint as .recBtn — the two sit side by side */
@@ -610,7 +616,7 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
   background: transparent; color: var(--inverse-text);
   transition: background var(--auror-dur-base) var(--auror-ease);
 }
-.aurorAudioBar .abConfirmBtn:hover{ background: color-mix(in srgb, var(--inverse-text) 13%, transparent); }
+.aurorAudioBar .abConfirmBtn:hover{ background: var(--hover-bg); border-color: var(--hover-bg); color: var(--hover-text); }
 .aurorAudioBar .abConfirmBtn--discard{
   background: var(--record); border-color: var(--record); color: var(--record-fg);
   font-weight: 600;
@@ -625,12 +631,12 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 }
 @keyframes aurorRecBlink{ 0%,100%{ opacity: 1 } 50%{ opacity: 0 } }
 .aurorAudioBar .recTime{
-  font-family: var(--auror-mono);
+  font-variant-numeric: var(--auror-num);
   font-size: 11px; font-weight: 700; color: var(--record);
   flex-shrink: 0;
 }
 .aurorAudioBar .abTime{
-  font-family: var(--auror-mono);
+  font-variant-numeric: var(--auror-num);
   font-size: 11px; color: var(--inverse-text-muted);
   white-space: nowrap; flex-shrink: 0;
 }
@@ -668,13 +674,13 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 [data-theme="eink"] .aurorAudioBar{ box-shadow: none; }
 [data-theme="eink"] .aurorAudioBar .recBtn,
 [data-theme="eink"] .aurorAudioBar .abBtn{ background: #fff; color: #000; }
-[data-theme="eink"] .aurorAudioBar .abBtn:hover{ background: #ededed; }
+[data-theme="eink"] .aurorAudioBar .abBtn:hover{ background: #000; color: #fff; outline: 2px solid #fff; }
 [data-theme="eink"] .aurorAudioBar .abBtn--discard{ background: #fff; color: #000; border: 1px solid #000; }
 [data-theme="eink"] .aurorAudioBar .abBtn--discard:hover,
 [data-theme="eink"] .aurorAudioBar[data-confirm] .abBtn--discard{ background: #000; color: #fff; border-color: #fff; }
 [data-theme="eink"] .aurorAudioBar .abConfirm{ box-shadow: none; }
 [data-theme="eink"] .aurorAudioBar .abConfirmBtn{ background: #fff; color: #000; border-color: #fff; }
-[data-theme="eink"] .aurorAudioBar .abConfirmBtn:hover{ background: #ededed; }
+[data-theme="eink"] .aurorAudioBar .abConfirmBtn:hover{ background: #000; color: #fff; }
 [data-theme="eink"] .aurorAudioBar .abConfirmBtn--discard{ background: #000; color: #fff; border: 2px solid #fff; }
 [data-theme="eink"] .aurorAudioBar .recDot,
 [data-theme="eink"] .aurorAudioBar .abScrub{ background: #fff; }
@@ -738,12 +744,13 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 /* ---- Toast (.aurorToast) ---------------------------------------------
    Confirmation of something already done. It never asks, never blocks,
    and never carries the only copy of an error — anything the user must
-   act on belongs in the page. Stack lives bottom-right, bottom-centre on
-   a phone where the corner is hard to see. */
+   act on belongs in the page. Stack lives bottom-centre on every screen
+   (from Raptor): it lands where the eye already is after acting, and a
+   corner on a wide monitor goes unseen — so does the Annulla in it. */
 .aurorToastStack{
   position: fixed; z-index: 210;
-  right: 16px; bottom: 16px;
-  display: flex; flex-direction: column; gap: 8px;
+  left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
   pointer-events: none;
 }
 .aurorToast{
@@ -762,16 +769,19 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 .aurorToast[data-leaving]{ opacity: 0; transform: translateY(6px); transition: opacity var(--auror-dur-base) var(--auror-ease), transform var(--auror-dur-base) var(--auror-ease); }
 .aurorToast svg{ width: 15px; height: 15px; flex-shrink: 0; }
 .aurorToast .toastMsg{ flex: 1; min-width: 0; }
+/* The action is the reason the toast waits 8s: amber and bold, so Annulla
+   reads as a button at a glance rather than as a link in the sentence. */
 .aurorToast .toastAct{
-  font: inherit; font-size: 12px; font-weight: 600;
+  font: inherit; font-size: 13px; font-weight: 700;
   background: none; border: none; cursor: pointer;
-  color: var(--inverse-text); text-decoration: underline; padding: 0;
+  color: var(--accent); padding: 0 6px; border-radius: var(--auror-r); min-height: 28px;
   flex-shrink: 0;
 }
+.aurorToast .toastAct:hover{ background: var(--accent); color: var(--text-on-accent); }
 .aurorToast--success svg{ color: var(--success); }
 .aurorToast--danger svg{ color: var(--danger); }
 @media (max-width: 560px){
-  .aurorToastStack{ left: 16px; right: 16px; bottom: 16px; align-items: stretch; }
+  .aurorToastStack{ left: 16px; right: 16px; transform: none; align-items: stretch; }
   .aurorToast{ max-width: none; }
 }
 
@@ -819,6 +829,146 @@ textarea.aurorInput{ height: auto; padding: 8px 10px; line-height: var(--auror-l
 [data-theme="eink"] .aurorToast{ box-shadow: none; border-width: 2px; }
 [data-theme="eink"] .aurorToast{ background: #000; color: #fff; border-color: #000; }
 [data-theme="eink"] .aurorToast svg{ color: #fff; }
+[data-theme="eink"] .aurorToast .toastAct{ color: #fff; text-decoration: underline; }
 [data-theme="eink"] .aurorNotice{ background: #fff; color: #000; border: 2px solid #000; }
 [data-theme="eink"] .aurorNotice strong{ color: #000; }
 [data-theme="eink"] .aurorNotice a{ color: #000; }
+
+/* =====================================================================
+   Planning patterns — learned in Raptor (ranzaWARE/raptor), where tasks,
+   events and alarms share one list and one calendar. All additions: no
+   existing class changes meaning.
+   ===================================================================== */
+
+/* ---- Kicker (.aurorKicker) -------------------------------------------
+   Small uppercase label above a group: "OGGI", "IN RITARDO". The square
+   is the accent; the text is --kick, a darker amber that reads on white. */
+.aurorKicker{
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: var(--auror-fs-12); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--kick);
+}
+.aurorKicker::before{
+  content: ""; width: 8px; height: 8px; border-radius: 2px; flex: none;
+  background: var(--accent);
+}
+.aurorKicker--late{ color: var(--danger); }
+.aurorKicker--late::before{ background: var(--danger); }
+.aurorKicker--muted{ color: var(--text-muted); }
+.aurorKicker--muted::before{ background: var(--text-muted); }
+
+/* ---- Chip (.aurorChip) -----------------------------------------------
+   A toggle you can see the state of: filters, quick choices ("tra 10
+   min", "domani"), saved views. Pressed is solid --text, not amber, so a
+   row of chips never competes with the one primary button on screen.
+     <button class="aurorChip" aria-pressed="false">Oggi</button> */
+.aurorChip{
+  flex: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 32px; padding: 0 12px;
+  font: inherit; font-size: 13px; font-weight: 500;
+  color: var(--text); background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--auror-r);
+  cursor: pointer;
+  transition: background var(--auror-dur-base) var(--auror-ease);
+}
+.aurorChip:hover{ background: var(--hover-bg); border-color: var(--hover-bg); color: var(--hover-text); }
+.aurorChip[aria-pressed="true"]{
+  background: var(--text); border-color: var(--text);
+  color: var(--surface-raised); font-weight: 600;
+}
+.aurorChip--lg{ min-height: 40px; padding: 0 14px; font-size: 14px; }
+.aurorChip--saved{ border-style: dashed; }
+.aurorChip .chipDot{ width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c, var(--text-muted)); }
+.aurorChip .chipX{ opacity: .6; margin-left: 2px; }
+.aurorChipRow{ display: flex; flex-wrap: wrap; gap: 6px; }
+.aurorChipRow--scroll{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+
+/* ---- Calendar entry (.aurorEntry) ------------------------------------
+   One line in a day cell or agenda. The kind is told twice, so it holds
+   in e-ink and for colour-blind users: by shape (task = pill, event =
+   square, alarm = inverse) and by an icon on the LEFT (check, calendar,
+   bell). Colour is the project's own, via --c.
+     <button class="aurorEntry aurorEntry--event" style="--c:#2f6f9f">
+       <svg>…</svg><span class="tm">09:30</span>Riunione</button> */
+.aurorEntry{
+  display: flex; align-items: center; gap: 4px;
+  width: 100%; min-width: 0;
+  padding: 2px 6px;
+  font: inherit; font-size: 11px; font-weight: 500; line-height: 1.35;
+  text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--c, var(--text-muted)); color: var(--text-on-inverse);
+  border: 0; border-left: 3px solid var(--c, var(--text-muted));
+  border-radius: 999px;
+  cursor: pointer;
+}
+.aurorEntry > svg{
+  width: 12px; height: 12px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  opacity: .9;
+}
+.aurorEntry .tm{ font-variant-numeric: var(--auror-num); font-size: 10px; color: inherit; flex: none; }
+.aurorEntry--event{ border-radius: 4px; background: var(--c, var(--text-muted)); border-left: 0; color: var(--text-on-inverse); }
+.aurorEntry--event .tm{ color: inherit; }
+.aurorEntry--alarm{ border-radius: 4px; background: var(--inverse-surface); border-left: 0; color: var(--inverse-text); }
+.aurorEntry--alarm .tm{ color: inherit; }
+.aurorEntry--done{ text-decoration: line-through; background: var(--surface-sunken); color: var(--text-muted); }
+/* A multi-day event is one bar: the continuation loses the gap and the
+   rounded edge on the side it continues from. */
+.aurorEntry--event.cont{ margin-left: -5px; width: calc(100% + 5px); border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.aurorEntry--event.more{ margin-right: -5px; width: calc(100% + 5px); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+/* ---- Due flag (.dueFlag) ---------------------------------------------
+   "Entro quando" — a deadline, kept apart from the day the work is
+   planned for. Neutral until it matters: warn when due within 48h,
+   danger once past. Icon + text, never colour alone.
+     <span class="dueFlag dueFlag--soon"><svg>…flag…</svg>entro ven</span> */
+.dueFlag{
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--text-muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.dueFlag svg{ width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dueFlag--soon{ color: var(--warn); font-weight: 700; }
+.dueFlag--late{ color: var(--danger); font-weight: 700; }
+.dueFlag--late svg{ fill: currentColor; }
+
+/* ---- Scope choice (.modalFoot--choice) -------------------------------
+   Deleting or editing one occurrence of something that repeats asks
+   which one: "Solo oggi" / "Tutta la serie" / "Annulla". The two answers
+   are peers, so they stack full-width instead of sitting as a
+   cancel/confirm pair; the narrow scope comes first because it is the
+   one people mean most of the time. Built by AurorModal.choose(). */
+.aurorModal .modalFoot--choice{ flex-direction: column; align-items: stretch; }
+.aurorModal .modalFoot--choice .aurorBtn{ justify-content: center; }
+.aurorModal .modalFoot--choice .aurorBtn:last-child{ border-color: transparent; background: transparent; }
+.aurorModal .modalFoot--choice .aurorBtn:last-child:hover{ background: var(--hover-bg); color: var(--hover-text); }
+
+/* E-ink: shape and icon already carry the kind; fills go flat. Tokens
+   only — in e-ink they already resolve to black and white. */
+[data-theme="eink"] .aurorEntry{ background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-strong); }
+[data-theme="eink"] .aurorEntry--event,
+[data-theme="eink"] .aurorEntry--alarm{ background: var(--text); color: var(--surface-raised); }
+[data-theme="eink"] .aurorEntry .tm{ color: inherit; }
+
+/* ---- Touch targets ---------------------------------------------------
+   From Raptor: on a finger, 32px controls get missed. Where the primary
+   pointer is coarse (phones, tablets) every control grows to 44px, the
+   usual minimum. Mouse and pen layouts keep their density untouched. */
+@media (pointer: coarse){
+  .aurorBtn{ min-height: 44px; padding-left: 14px; padding-right: 14px; }
+  .themeToggle, .iconBtn, .dsNavToggle{ width: 44px; height: 44px; }
+  .iconBtnSm{ width: 36px; height: 36px; }
+  .aurorInput, .aurorSelect{ height: 44px; }
+  .aurorChip{ min-height: 40px; }
+}
+
+/* ---- Pixel sprite (.aurorPixel) --------------------------------------
+   Icons and mascots from pixel/svg/. One colour, taken from the theme;
+   the box sets the width, the SVG keeps its aspect. Rules in pixel/README. */
+.aurorPixel{ display: inline-block; color: var(--text); line-height: 0; }
+.aurorPixel svg{ width: 100%; height: auto; display: block; shape-rendering: crispEdges; }
+.aurorPixel img{ width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.aurorPixel--accent{ color: var(--accent); }
