@@ -55,7 +55,7 @@
 
   /* ----- Form rows ----- */
   /* .row / .field / .help / textarea.aurorInput → css/ui.css */
-  .aurorInput.mono{ font-variant-numeric: tabular-nums; }
+  .aurorInput.mono{ font-variant-numeric: var(--auror-num); }
 
   /* unit-suffixed number input → css/ui.css (.inputUnit + .stepper) */
 
@@ -352,7 +352,7 @@
 
   /* ---- Log list ---- */
   .logList{
-    font-family: var(--auror-mono);
+    font-variant-numeric: var(--auror-num);
     font-size: 12px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -947,8 +947,8 @@
           <div class="field">
             <label for="textFont" data-i18n="field.font">Default font</label>
             <select class="aurorSelect" id="textFont">
-              <option value="Inter" selected>Inter</option>
-              <option value="mono">Inter (tabular)</option>
+              <option value="Space Grotesk" selected>Space Grotesk</option>
+              <option value="tabular">Space Grotesk (tabular)</option>
             </select>
           </div>
           <div class="field">
@@ -1427,7 +1427,7 @@
         <!-- ===== Backend / Docker ===== -->
         <div class="sectionLabel" data-i18n="section.backend">Backend</div>
         <div class="aboutGrid">
-          <span class="k">API endpoint</span>     <span class="v"><code style="font-family:var(--auror-mono); font-size:12px;">https://api.auror.local</code></span>
+          <span class="k">API endpoint</span>     <span class="v"><code style="font-variant-numeric:var(--auror-num); font-size:12px;">https://api.auror.local</code></span>
           <span class="k">Container</span>        <span class="v">auror-backend:2.4.0 (docker)</span>
           <span class="k">Database</span>         <span class="v">PostgreSQL 16 — connected</span>
           <span class="k">Storage</span>          <span class="v">S3 (auror-assets) — 4.2 GB / 50 GB</span>
@@ -1489,7 +1489,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
               Global import
             </div>
-            <div class="desc">Upload an archive exported from another instance. New users are created with temporary password <code style="font-family:var(--auror-mono); font-size:11px;">changeme123</code>.</div>
+            <div class="desc">Upload an archive exported from another instance. New users are created with temporary password <code style="font-variant-numeric:var(--auror-num); font-size:11px;">changeme123</code>.</div>
             <label class="aurorBtn" style="cursor:pointer;">
               Upload archive
               <input type="file" accept=".zip" id="importFile" hidden>

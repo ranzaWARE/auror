@@ -37,8 +37,10 @@ and the renderer. See `pixel/README.md`.
 
 ## Type
 
-Space Grotesk for the interface, Space Mono for coordinates, code and timers.
-Self-hosted from `fonts/` (SIL OFL). `--auror-font` and `--auror-mono`.
+One font: Space Grotesk, everywhere. Coordinates, code and timers use its
+tabular figures (`font-variant-numeric: var(--auror-num)`), not a second face.
+Self-hosted from `fonts/` (SIL OFL). `--auror-font`; `--auror-mono` is an
+alias of it, kept so existing apps don't break.
 
 ## Consuming AUROR
 

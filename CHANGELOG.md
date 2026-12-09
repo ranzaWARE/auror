@@ -51,6 +51,13 @@ timers. Both self-hosted, SIL OFL.
 
 ### Breaking
 
+- **One font: Space Grotesk.** Space Mono is removed (`@font-face` and
+  `fonts/SpaceMono-*`). `--auror-mono` is now an alias of `--auror-font`,
+  so nothing throws, but text that used it is no longer monospaced. Where
+  digits have to line up (times, timers, coordinates, columns of numbers)
+  add `font-variant-numeric: var(--auror-num)` (new token,
+  `tabular-nums`). Drop any `ui-monospace` or `monospace` of your own.
+  `.codeInline` is now weight 600 with a slashed zero.
 - **Hover and selection are solid fills.** `.aurorBtn`, `.iconBtn`,
   `.themeToggle`, `.dsNavToggle`, `.iconBtnSm`, nav links, `.aurorChip`,
   stepper and audio-bar buttons now hover to solid amber with ink text

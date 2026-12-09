@@ -180,7 +180,7 @@
   .swatch .meta{ padding: 10px 12px; }
   .swatch .name{ font-size: 12px; font-weight: 700; }
   .swatch .hex{
-    font-family: var(--auror-mono); font-size: 11px;
+    font-variant-numeric: var(--auror-num); font-size: 11px;
     color: var(--text-muted); margin-top: 3px;
   }
   .swatch .role{ font-size: 11px; color: var(--text-muted); margin-top: 2px; }
@@ -197,7 +197,7 @@
   .typeRow:first-child{ border-top: 0; padding-top: 4px; }
   .typeRow .lbl{ font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
   .typeRow .specimen{ color: var(--text); }
-  .typeRow .meta{ font-family: var(--auror-mono); font-size: 11px; color: var(--text-muted); text-align: right; }
+  .typeRow .meta{ font-variant-numeric: var(--auror-num); font-size: 11px; color: var(--text-muted); text-align: right; }
 
   .display{ font-size: var(--auror-fs-40); font-weight: 800; letter-spacing: -.02em; line-height: var(--auror-lh-tight); }
   .h1Spec{ font-size: var(--auror-fs-28); font-weight: 800; letter-spacing: -.01em; line-height: var(--auror-lh-tight); }
@@ -205,7 +205,7 @@
   .h3Spec{ font-size: var(--auror-fs-16); font-weight: 700; line-height: var(--auror-lh-snug); }
   .bodySpec{ font-size: var(--auror-fs-14); line-height: var(--auror-lh-body); color: var(--text-secondary); }
   .smallSpec{ font-size: var(--auror-fs-12); color: var(--text-muted); line-height: var(--auror-lh-snug); }
-  .monoSpec{ font-family: var(--auror-mono); font-size: var(--auror-fs-12); color: var(--text-secondary); }
+  .monoSpec{ font-variant-numeric: var(--auror-num); font-size: var(--auror-fs-12); color: var(--text-secondary); }
   .uppercaseSpec{ font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
 
   /* ---- TOKEN GRIDS ---- */
@@ -220,7 +220,7 @@
   }
   .tokenCell .demo{ display: grid; place-items: center; height: 70px; background: var(--surface); border-radius: var(--auror-r); }
   .tokenCell .name{ font-size: 12px; font-weight: 700; }
-  .tokenCell .val{ font-family: var(--auror-mono); font-size: 11px; color: var(--text-muted); }
+  .tokenCell .val{ font-variant-numeric: var(--auror-num); font-size: 11px; color: var(--text-muted); }
 
   /* ---- ICON GRID ---- */
   .iconGrid{
@@ -237,7 +237,7 @@
   }
   .iconCell:hover{ background: var(--hover-bg); color: var(--hover-text); }
   .iconCell svg{ width: 24px; height: 24px; }
-  .iconCell .nm{ font-size: 11px; color: var(--text-muted); font-family: var(--auror-mono); }
+  .iconCell .nm{ font-size: 11px; color: var(--text-muted); font-variant-numeric: var(--auror-num); }
 
   /* ---- TOOL DOCK demo ---- */
   .dockDemo{
@@ -296,7 +296,7 @@
   }
   .statusDemo .cmdField input{
     flex: 1; height: 32px; border:1px solid var(--border);
-    border-radius: var(--auror-r); padding: 0 10px; font-family: var(--auror-mono); font-size: 12px;
+    border-radius: var(--auror-r); padding: 0 10px; font-variant-numeric: var(--auror-num); font-size: 12px;
   }
 
   /* ---- SPACING SCALE demo ---- */
@@ -308,7 +308,7 @@
   .spaceRow:first-child{ border-top: 0; }
   .spaceRow .nm{ font-size: 12px; font-weight: 700; }
   .spaceRow .bar{ height: 16px; background: var(--accent); border-radius: var(--auror-r); }
-  .spaceRow .v{ font-family: var(--auror-mono); font-size: 11px; color: var(--text-muted); text-align: right; }
+  .spaceRow .v{ font-variant-numeric: var(--auror-num); font-size: 11px; color: var(--text-muted); text-align: right; }
 
   /* ---- RADIUS demo ---- */
   .radiusRow{ display:flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
@@ -318,7 +318,7 @@
     border: 1px solid var(--accent-ring);
     border-radius: var(--auror-r);
     display: grid; place-items: center;
-    color: var(--accent-hover); font-family: var(--auror-mono);
+    color: var(--accent-hover); font-variant-numeric: var(--auror-num);
     font-size: 11px;
   }
 
@@ -331,7 +331,7 @@
     height: 110px; justify-content: flex-end;
   }
   .shadowTile .nm{ font-weight: 700; font-size: 12px; }
-  .shadowTile .v{ font-family: var(--auror-mono); font-size: 10px; color: var(--text-muted); }
+  .shadowTile .v{ font-variant-numeric: var(--auror-num); font-size: 10px; color: var(--text-muted); }
 
   /* ---- VOICE / DOs DON'Ts ---- */
   .voice{
@@ -366,7 +366,7 @@
     aspect-ratio: 1/1; border-radius: var(--auror-r);
     border: 1px solid var(--border);
     display:grid; place-items: end; padding: 8px;
-    color: rgba(255,255,255,.95); font-family: var(--auror-mono);
+    color: rgba(255,255,255,.95); font-variant-numeric: var(--auror-num);
     font-size: 10px;
   }
 
@@ -417,7 +417,7 @@
   .hexInputDemo{
     flex: 1; height: 36px; border: 1px solid var(--border);
     border-radius: var(--auror-r); padding: 0 10px;
-    font-family: var(--auror-mono); font-size: 13px;
+    font-variant-numeric: var(--auror-num); font-size: 13px;
   }
 
   /* ---- CONTEXT MENU demo ---- */
@@ -482,7 +482,7 @@
     .layerPalette{ grid-template-columns: repeat(4,1fr); }
   }
 </style>
-<link id="gfont-Roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Caveat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Architects-Daughter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Permanent-Marker" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Dancing-Script" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Pacifico" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Righteous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Bebas-Neue" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Abril-Fatface" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Dosis" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Josefin-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Arvo" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arvo:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Bitter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Cabin" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Lora" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Crimson-Text" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Libre-Baskerville" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Space-Grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-DM-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Karla" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Fira-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Rubik" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Work-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Noto-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Inter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Open-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Lato" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Source-Sans-Pro" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Raleway" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Playfair-Display" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-Ubuntu" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;600;700&amp;display=swap"><link id="gfont-PT-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@300;400;500;600;700&amp;display=swap"></head>
+</head>
 
 <body style="font-family: var(--auror-font);">
 
@@ -555,7 +555,7 @@
     <div class="heroVis" aria-label="AUROR drafting surface preview">
       <div class="heroVisTop">
         <span style="font-size:10px; font-weight:600; color: var(--text-muted); letter-spacing:.04em; text-transform:uppercase;">Standalone · LINE</span>
-        <span style="margin-left:auto; font-family: var(--auror-mono);">x: 142.0  y: 88.5  ·  Zoom: 5</span>
+        <span style="margin-left:auto; font-variant-numeric: var(--auror-num);">x: 142.0  y: 88.5  ·  Zoom: 5</span>
       </div>
       <div class="heroVisCanvas">
         <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid meet">
@@ -578,7 +578,7 @@
             <path d="M60 60 H280"></path>
             <path d="M60 56 V64 M280 56 V64"></path>
           </g>
-          <text x="170" y="52" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#374151">220.0 mm</text>
+          <text x="170" y="52" text-anchor="middle" style="font-family: var(--auror-font); font-variant-numeric: var(--auror-num);" font-size="11" fill="#374151">220.0 mm</text>
         </svg>
       </div>
       <div class="heroBadgeRow">
@@ -783,7 +783,7 @@
         <div class="secEyebrow">03 — Type</div>
         <h2 class="secTitle" data-i18n="sec.type.t">Typography</h2>
       </div>
-      <p class="secLede">Space Grotesk for the entire interface, Space Mono wherever digits have to line up. They are siblings, so the coordinates in a status bar read as part of the same voice rather than as a borrowed technical face. Both shipped locally.</p>
+      <p class="secLede">One font: Space Grotesk for the entire interface, figures included. Where digits have to line up it switches to its own tabular figures, not to a second face, so the coordinates in a status bar read in the same voice as the labels around them. Shipped locally.</p>
     </div>
 
     <div class="card">
@@ -803,10 +803,10 @@
             </div>
           </div>
           <div style="border: 1px solid var(--border); border-radius: var(--auror-r); padding: 18px;">
-            <div class="uppercaseSpec" style="margin-bottom:6px;">Mono — coords &amp; codes</div>
-            <div style="font-family: var(--auror-mono); font-size: 28px;">142.0  88.5</div>
-            <div class="monoSpec" style="margin-top: 6px;">Space Mono · weight 400 · fixed advance width</div>
-            <p class="smallSpec" style="margin-top: 10px;">Coordinates, hex values, timers, command box. A true monospace, not tabular figures borrowed from the sans — and still the same family, so it does not read as an import.</p>
+            <div class="uppercaseSpec" style="margin-bottom:6px;">Figures — coords &amp; codes</div>
+            <div style="font-variant-numeric: var(--auror-num); font-size: 28px;">142.0  88.5</div>
+            <div class="monoSpec" style="margin-top: 6px;">Space Grotesk · <code class="codeInline">--auror-num</code> · tabular-nums</div>
+            <p class="smallSpec" style="margin-top: 10px;">Coordinates, hex values, timers, command box. Same face, tabular figures: every digit has the same width, so columns align and timers do not jitter. One font to load, one voice.</p>
           </div>
         </div>
 
@@ -870,9 +870,9 @@
             <div class="meta">10 / .14em / 700 / upper</div>
           </div>
           <div class="typeRow">
-            <div class="lbl">Mono</div>
+            <div class="lbl">Figures</div>
             <div class="specimen monoSpec">x: 142.0  y:  88.5    @50,0    #F5A000</div>
-            <div class="meta">12 / Space Mono 400</div>
+            <div class="meta">12 / tabular-nums</div>
           </div>
         </div>
       </div>
@@ -1196,7 +1196,7 @@
           </div>
           <div>
             <label class="aurorLabel">Comando</label>
-            <input class="aurorInput" type="text" placeholder="@50,0" style="font-family: var(--auror-mono);">
+            <input class="aurorInput" type="text" placeholder="@50,0" style="font-variant-numeric: var(--auror-num);">
           </div>
         </div>
       </div>
@@ -1596,13 +1596,13 @@
           <div class="card" style="margin: 0;">
             <div style="height: 240px; background: var(--surface-canvas); background-image: linear-gradient(to right, var(--auror-grid) 1px, transparent 1px),linear-gradient(to bottom, var(--auror-grid) 1px, transparent 1px); background-size: 16px 16px;"></div>
             <div class="statusDemo">
-              <div class="group"><span style="font-weight:600; color: var(--text-secondary);">Pronto</span><span class="sep">|</span><span style="font-family: var(--auror-mono);">x: 142.0  y: 88.5  ·  Zoom: 5</span></div>
+              <div class="group"><span style="font-weight:600; color: var(--text-secondary);">Pronto</span><span class="sep">|</span><span style="font-variant-numeric: var(--auror-num);">x: 142.0  y: 88.5  ·  Zoom: 5</span></div>
               <div class="cmdField">
                 <span style="color: var(--text-muted);">Comando:</span>
                 <input type="text" placeholder="es: 10,20  oppure  @50,0">
                 <button class="aurorBtn">Annulla</button>
               </div>
-              <div class="group"><span style="font-family: var(--auror-mono);">x: 142.0  y: 88.5  ·  Zoom: 5</span><span class="sep">|</span><span>Snap: on</span></div>
+              <div class="group"><span style="font-variant-numeric: var(--auror-num);">x: 142.0  y: 88.5  ·  Zoom: 5</span><span class="sep">|</span><span>Snap: on</span></div>
             </div>
           </div>
         </div>
@@ -1637,7 +1637,7 @@
             <!-- hex input + preview -->
             <div style="display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: center;">
               <div style="width: 32px; height: 32px; border-radius: var(--auror-r); border: 1px solid var(--border); background: hsl(28, 95%, 52%);"></div>
-              <input class="aurorInput" style="height: 32px; font-family: var(--auror-mono); font-size: 12px;" type="text" value="#F59E0B">
+              <input class="aurorInput" style="height: 32px; font-variant-numeric: var(--auror-num); font-size: 12px;" type="text" value="#F59E0B">
             </div>
             <!-- buttons -->
             <div style="display: flex; gap: 8px; justify-content: flex-end;">
@@ -1679,7 +1679,7 @@
           <!-- header -->
           <div style="height: 48px; background: var(--surface-raised); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px;">
             <div style="display:flex; align-items:center; gap: 10px; font-weight: 700; font-size: 13px;">AUROR</div>
-            <div style="font-size:11px; color: var(--text-muted); font-family: var(--auror-mono);">Standalone · LINE</div>
+            <div style="font-size:11px; color: var(--text-muted); font-variant-numeric: var(--auror-num);">Standalone · LINE</div>
             <div style="font-size:11px; color: var(--text-muted);">IT · Utente</div>
           </div>
           <!-- workspace -->
@@ -1722,8 +1722,8 @@
           </div>
           <!-- statusbar -->
           <div style="background: var(--surface-raised); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
-            <span>Pronto · <span style="font-family: var(--auror-mono);">x: 142.0  y: 88.5</span> · Zoom: <span style="font-family: var(--auror-mono);">5</span></span>
-            <span style="font-family: var(--auror-mono);">Comando: @50,0</span>
+            <span>Pronto · <span style="font-variant-numeric: var(--auror-num);">x: 142.0  y: 88.5</span> · Zoom: <span style="font-variant-numeric: var(--auror-num);">5</span></span>
+            <span style="font-variant-numeric: var(--auror-num);">Comando: @50,0</span>
             <span>Snap: on</span>
           </div>
         </div>
@@ -1809,11 +1809,11 @@
           </div>
           <div style="border: 1px solid var(--border); border-radius: var(--auror-r); padding: 14px;">
             <div class="uppercaseSpec" style="margin-bottom: 6px;">Status</div>
-            <div style="font-family: var(--auror-mono); font-size: 12px; color: var(--text-secondary);">Pronto</div>
+            <div style="font-variant-numeric: var(--auror-num); font-size: 12px; color: var(--text-secondary);">Pronto</div>
           </div>
           <div style="border: 1px solid var(--border); border-radius: var(--auror-r); padding: 14px;">
             <div class="uppercaseSpec" style="margin-bottom: 6px;">Command</div>
-            <div style="font-family: var(--auror-mono); font-size: 12px; color: var(--text-secondary);">@50,0</div>
+            <div style="font-variant-numeric: var(--auror-num); font-size: 12px; color: var(--text-secondary);">@50,0</div>
           </div>
           <div style="border: 1px solid var(--border); border-radius: var(--auror-r); padding: 14px;">
             <div class="uppercaseSpec" style="margin-bottom: 6px;">Tagline</div>

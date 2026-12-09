@@ -38,8 +38,8 @@
         "message": "Raw px value — use a design-system spacing token via var()."
       },
       {
-        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Space Grotesk|Space Mono))/i]",
-        "message": "Font not provided by the design system. Available: Space Grotesk, Space Mono."
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Space Grotesk))/i]",
+        "message": "Font not provided by the design system. Available: Space Grotesk (one font; tabular figures via var(--auror-num))."
       },
       {
         "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|icon|iconAfter|active|disabled|type|className|children|key|ref|className|style|children)$/]",
@@ -145,6 +145,7 @@
       "--auror-line-soft",
       "--auror-line-strong",
       "--auror-mono",
+      "--auror-num",
       "--auror-muted",
       "--auror-r",
       "--auror-r-lg",
@@ -248,6 +249,7 @@
       "--auror-s-12": "spacing",
       "--auror-font": "font",
       "--auror-mono": "font",
+      "--auror-num": "font",
       "--auror-fs-11": "spacing",
       "--auror-fs-12": "spacing",
       "--auror-fs-13": "spacing",
@@ -303,8 +305,7 @@
       "--inverse-text-muted": "font"
     },
     "fontFamilies": [
-      "Space Grotesk",
-      "Space Mono"
+      "Space Grotesk"
     ]
   }
 }

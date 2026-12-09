@@ -3,31 +3,18 @@
    Extracted + extended from /css/ui.css in acme/auror
    ========================================================= */
 
-/* ---- Type faces ------------------------------------------------------
-   Space Grotesk carries the whole interface: a grotesque with enough
-   character to belong to a surveying tool rather than to every SaaS
-   dashboard. Space Mono is its monospaced sibling — one family, so the
-   figures in a status bar read as part of the same voice.
-   Both SIL Open Font License; see fonts/*-OFL.txt. */
+/* ---- Type face ------------------------------------------------------
+   One font: Space Grotesk carries the whole interface, figures included.
+   A grotesque with enough character to belong to a surveying tool rather
+   than to every SaaS dashboard. Where digits have to line up (coordinates,
+   timers, hex values) it switches to its own tabular figures
+   (--auror-num), not to a second face.
+   SIL Open Font License; see fonts/SpaceGrotesk-OFL.txt. */
 @font-face{
   font-family: "Space Grotesk";
   src: url("../fonts/SpaceGrotesk%5Bwght%5D.ttf") format("truetype-variations"),
        url("../fonts/SpaceGrotesk%5Bwght%5D.ttf") format("truetype");
   font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face{
-  font-family: "Space Mono";
-  src: url("../fonts/SpaceMono-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face{
-  font-family: "Space Mono";
-  src: url("../fonts/SpaceMono-Bold.ttf") format("truetype");
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -104,7 +91,8 @@
 
   /* ---- Type ---- */
   --auror-font:  "Space Grotesk", sans-serif;
-  --auror-mono:  "Space Mono", ui-monospace, monospace;   /* @kind font */
+  --auror-mono:  var(--auror-font);   /* @kind font — alias, one font. Kept so existing apps don't break */
+  --auror-num:   tabular-nums;        /* @kind font — font-variant-numeric for digits that line up */
 
   --auror-fs-11: 11px;   /* badges */
   --auror-fs-12: 12px;   /* small / labels / kbd */

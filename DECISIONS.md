@@ -108,6 +108,22 @@ reworked rather than copied.
 
 ## Typeface
 
+**One font: Space Grotesk**, across the whole interface, figures included.
+Self-hosted from `fonts/`, OFL.
+
+- **One font, not two (December 2026).** Space Mono is gone. Next to Space
+  Grotesk it still read as a second font in the apps (Raptor's alarm and
+  timers, codes in settings), and the rule is one voice. Digits that have to
+  line up use Space Grotesk's own tabular figures, `tnum`, through
+  `--auror-num` (`font-variant-numeric: var(--auror-num)`). Inline code is
+  told apart by weight 600 and a slashed zero instead of a different face.
+  `--auror-mono` stays as an alias of `--auror-font` so nothing breaks.
+  The 39 Google Fonts the type specimen used to load, none of them used,
+  are gone too.
+
+What follows is the original decision, from when Space Mono was still the
+second face.
+
 Inter out, **Space Grotesk** in, across the whole interface; **Space Mono**
 for anything that has to line up. Both self-hosted from `fonts/`, both OFL.
 
