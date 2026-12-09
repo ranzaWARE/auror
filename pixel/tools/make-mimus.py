@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Mimus 2.0 di Auror TV portato a 64 (come Raptor), cinque pose (aspetta, muove, dorme, festeggia, saluta), chiaro
-e scuro, da scripts/auror-mimus-music.py (largo 48) scalato con pxscale.
+"""Mimus a 48, com'è su Auror TV, cinque pose (aspetta, muove, dorme, festeggia, saluta), chiaro
+e scuro. Parte dal Mimus 2.0 di Auror TV (scripts/auror-mimus-music.py, largo
+48) senza ingrandirlo.
 
 Uso: python3 pixel/tools/make-mimus.py <percorso di auror-tv>"""
 import importlib.util, os, sys
@@ -62,7 +63,7 @@ def poses(ink):
     }
 
 
-S = 64 / 48   # stessa regola di Raptor: largo 64
+S = 1   # come su Auror TV: largo 48, la regola delle mascotte
 widths = {}
 for theme, ink in (('chiaro', M.INK_LIGHT), ('scuro', M.INK)):
     for name, (frames, ms) in poses(ink).items():
@@ -73,6 +74,6 @@ for theme, ink in (('chiaro', M.INK_LIGHT), ('scuro', M.INK)):
             rows = P.sprite_rows(scaled[0][ink])
             extra = ''
             open(os.path.join(SPR, 'mimus-%s.txt' % name), 'w').write(
-                '# app: Mimus\n# kind: mascot\n# note: Mimus, posa %s, a 64, Mimus 2.0 di Auror TV ingrandito (primo fotogramma; animazione in gif/)\n%s' % (name, extra)
+                '# app: Mimus\n# kind: mascot\n# note: Mimus, posa %s, a 48, il Mimus 2.0 di Auror TV (primo fotogramma; animazione in gif/)\n%s' % (name, extra)
                 + '\n'.join(rows) + '\n')
 print(widths)

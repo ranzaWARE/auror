@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GAP = 1 / 8                   # space between pixels, as a share of the cell
 LIGHT = ((255, 255, 255), (17, 24, 39))     # surface, ink  (--auror-card / --auror-ink)
 DARK = ((21, 25, 31), (240, 240, 245))
-GRID = {"icon": 32, "mascot": 64}           # the rule: icons on 32, mascots 64 wide
+GRID = {"icon": 32, "mascot": 48}           # the rule: icons on 32, mascots 48 wide
 
 
 def load(path):
@@ -44,7 +44,7 @@ def check(meta, w, h):
         return [] if max(w, h) <= 32 and max(w, h) >= 24 else ["icona: soggetto %dx%d, la regola vuole 24–32 su griglia 32" % (w, h)]
     if "scale" in meta:   # a pose drawn at the same scale as its siblings
         return []
-    return [] if w == 64 else ["mascotte: larga %d, la regola vuole 64" % w]
+    return [] if w == 48 else ["mascotte: larga %d, la regola vuole 48" % w]
 
 
 def fmt(v):

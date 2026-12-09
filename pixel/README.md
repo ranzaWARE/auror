@@ -8,7 +8,7 @@ Auror TV) raccolte in un posto solo, con una regola e un generatore.
 | | Griglia | Soggetto |
 | --- | --- | --- |
 | **Icona** (app, favicon, notifiche) | 32 × 32 | largo 24–32 pixel |
-| **Mascotte** (splash, stati vuoti, saluto) | libera | largo 64 pixel |
+| **Mascotte** (splash, stati vuoti, saluto) | libera | largo 48 pixel |
 
 Sempre:
 
@@ -24,10 +24,11 @@ Sempre:
 - **Gli accenti non fanno parte dello sprite.** Le Z del sonno, le note di
   Mimus o il lampo del ruggito sono un livello a parte, con il loro colore.
 
-Perché 32 e 64: sul telefono l'icona è 48 dp con una zona sicura di circa
+Perché 32 e 48: sul telefono l'icona è 48 dp con una zona sicura di circa
 30 dp, quindi a 32 ogni pixel resta almeno 1 dp e si legge ancora come
-pixel; oltre diventa una macchia. Una mascotte occupa 150–300 dp, e a 64
-c'è spazio per cresta, occhio e artigli.
+pixel; oltre diventa una macchia. Le mascotte nascono tutte tra 48 e 54
+(Raptor 50, Mimus 48, Quetza 54): a 48 restano i loro pixel, senza
+ingrandire o ridisegnare, e c'è ancora spazio per cresta, occhio e artigli.
 
 ## Pose base di ogni mascotte
 
@@ -46,11 +47,8 @@ legata a uno stato dell'app. Nomi dei file: `<app>-<posa>`.
 
 | App | Animale | Icona 32 | aspetta | muove | dorme | festeggia | saluta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Raptor | Velociraptor | ✅ impronta | ✅ | ✅ corre | ✅ | ✅ ruggisce | ✅ corre, frena, ruggisce |
+| Raptor | Velociraptor | ✅ impronta | ✅ | ✅ corre | ✅ sulla schiena, zampe in aria | ✅ ruggisce | ✅ corre, frena, ruggisce |
 | Mimus | Gallimimus | ✅ | ✅ | ✅ corre | ✅ | ✅ balla, cuore | ✅ corre, «HI» |
-
-Mimus parte dal Mimus 2.0 di Auror TV (largo 48) ed è portato a 64 con `pxscale`, come Raptor. Nessuna eccezione ai 64.
-
 | Quetza | Quetzalcoatlus | ✅ | ✅ plana | ✅ vola | ✅ plana a occhi chiusi | ✅ becco aperto, cuore | ✅ «HI» |
 | Stego | Stegosauro | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Tanys | Tanystropheus | ❌ lettera T | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -59,16 +57,21 @@ Auror e Auror TV non sono dinosauri: Auror TV usa Mimus come mascotte.
 
 ## Da dove vengono
 
-Le mascotte esistenti sono state portate a 64 con `tools/pxscale.py`, non
-ridisegnate: ogni pixel pieno si allarga col vicino più prossimo, i dettagli
-sottili (cresta, denti, becco, frange) restano di un pixel e si allungano
-solo lungo la loro linea, gli accenti (Z, cuori, «HI», ruggito) restano
-della loro misura e si spostano soltanto.
+Le mascotte sono i pixel delle app, non ridisegnati. Per arrivare a 48 si
+tolgono intere colonne (e righe) che ripetono la vicina in tutti i
+fotogrammi, con `pxscale.drop_frames`: niente ricampionamento, quindi becchi,
+denti, occhi e artigli restano pixel per pixel. Gli accenti (Z, cuori, «HI»,
+ruggito) restano della loro misura e si spostano soltanto.
+
+Raptor ha in più alcune correzioni approvate una per una: schiena curva,
+coda più lunga, due braccia piegate e separate, artiglio a falce alzato sul
+piede, niente pixel sciolti in bocca. Quando dorme è sulla schiena con le
+zampe in aria e la testa dell'app capovolta, a bocca aperta.
 
 | Generatore | Parte da |
 | --- | --- |
-| `tools/make-raptor.py <raptor>` | GIF della mascotte in app, larga 50 |
-| `tools/make-mimus.py <auror-tv>` | Mimus 2.0 di `scripts/auror-mimus-music.py`, largo 48, portato a 64 |
+| `tools/make-raptor.py <raptor>` | GIF della mascotte in app, larga 50, con le correzioni |
+| `tools/make-mimus.py <auror-tv>` | Mimus 2.0 di `scripts/auror-mimus-music.py`, largo 48, com'è |
 | `tools/make-quetza.py <quetza> <auror-tv>` | `docs/make-icon.py` di Quetza, largo 54 |
 | `tools/make-icons.py` | icone attuali di Mimus (40) e Quetza (54), rimpicciolite a 32 |
 

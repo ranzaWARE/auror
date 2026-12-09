@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Quetza a 64, cinque pose (aspetta, muove, dorme, festeggia, saluta), chiaro
+"""Quetza a 48, cinque pose (aspetta, muove, dorme, festeggia, saluta), chiaro
 e scuro. Parte dal Quetzalcoatlus di Quetza (docs/make-icon.py, largo 54:
-ali su, a metà, giù, becco aperto, «HI») e lo porta a 64 con pxscale.
+ali su, a metà, giù, becco aperto, «HI») e lo porta a 48 togliendo colonne e righe ripetute (pxscale.drop_frames).
 
 Uso: python3 pixel/tools/make-quetza.py <percorso di quetza> <percorso di auror-tv>"""
 import importlib.util, os, sys
@@ -78,17 +78,16 @@ def poses(ink):
     }
 
 
-S = 64 / 54
 widths = {}
 for theme, ink in (('chiaro', M.INK_LIGHT), ('scuro', M.INK)):
     for name, (frames, ms) in poses(ink).items():
-        scaled, shape = P.scale_frames(frames, S, ink)
+        scaled, shape = P.drop_frames(frames, ink, 48)
         P.save_gif(scaled, shape, os.path.join(OUT, 'quetza-%s-%s.gif' % (name, theme)), ms)
         if theme == 'chiaro':
             widths[name] = P.ink_width(scaled, ink)
             rows = P.sprite_rows(scaled[0][ink])
-            extra = '# scale: come le altre pose di Quetza (in animazione arriva a 64)\n' if len(rows[0]) != 64 else ''
+            extra = '# scale: come le altre pose di Quetza (in animazione arriva a 48)\n' if len(rows[0]) != 48 else ''
             open(os.path.join(SPR, 'quetza-%s.txt' % name), 'w').write(
-                '# app: Quetza\n# kind: mascot\n# note: Quetza, posa %s, a 64 dal Quetzalcoatlus di Quetza (primo fotogramma; animazione in gif/)\n%s' % (name, extra)
+                '# app: Quetza\n# kind: mascot\n# note: Quetza, posa %s, a 48 dal Quetzalcoatlus di Quetza (primo fotogramma; animazione in gif/)\n%s' % (name, extra)
                 + '\n'.join(rows) + '\n')
 print(widths)

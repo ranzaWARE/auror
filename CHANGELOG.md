@@ -92,10 +92,10 @@ Nothing is renamed and nothing throws, but three things look different
     serie / annulla" for recurring items. Returns a Promise.
   - `AurorToast.undo(message, onUndo)` — shorthand for delete-with-undo.
 - `pixel/` — pixel icons and mascots of every ranzaWARE app in one place:
-  the rule (icons on a 32 grid, mascots 64 wide, 1/8 gap, one colour),
+  the rule (icons on a 32 grid, mascots 48 wide, 1/8 gap, one colour),
   text sprites, `render.py` (theme-following SVG, light/dark PNG, contact
   sheet, rule check) and `.aurorPixel`. Gallery in the Icons section.
-- Mascots of Raptor, Mimus and Quetza at 64 in the five base poses
+- Mascots of Raptor, Mimus and Quetza at 48, from the apps' own pixels, in the five base poses
   (aspetta, muove, dorme, festeggia, saluta), light and dark GIFs, and
   32-grid icons for Mimus and Quetza. Generators in `pixel/tools/`.
 

@@ -145,3 +145,76 @@ def shrink(m, w, thr=0.42):
     h = max(1, round(H * w / W))
     small = np.array(big.resize((w, h), Image.BOX)) / 255
     return small > thr
+
+
+def _pick(cost, k, lo, hi):
+    """k indici in (lo, hi) con il costo piu basso, mai due vicini."""
+    order = sorted(range(lo + 1, hi), key=lambda i: (cost[i], abs(i - (lo + hi) / 2)))
+    got = []
+    for i in order:
+        if len(got) == k:
+            break
+        if all(abs(i - j) > 1 for j in got):
+            got.append(i)
+    return sorted(got)
+
+
+def drop_frames(frames, ink, width):
+    """Rimpicciolisce senza ricampionare: toglie intere colonne e righe, quelle
+    che ripetono la vicina in tutti i fotogrammi, finche l'inchiostro e largo
+    `width`. Becchi, artigli e occhi restano pixel per pixel. Gli accenti si
+    spostano con il loro angolo."""
+    allc = {}
+    for f in frames:
+        allc.update(f)
+    xs = [x for x, _ in allc]; ys = [y for _, y in allc]
+    x0, y0 = min(xs), min(ys)
+    W, H = max(xs) - x0 + 1, max(ys) - y0 + 1
+    masks = []
+    for f in frames:
+        m = np.zeros((H, W), bool)
+        for (x, y), c in f.items():
+            if c == ink:
+                m[y - y0, x - x0] = True
+        masks.append(m)
+    u = np.any(masks, 0)
+    cx, cy = np.where(u.any(0))[0], np.where(u.any(1))[0]
+    iw, ih = cx.max() - cx.min() + 1, cy.max() - cy.min() + 1
+    kx = max(0, iw - width); ky = int(round(ih * kx / iw))
+    def cost(axis):
+        n = W if axis == 1 else H
+        c = []
+        for i in range(n - 1):
+            d = 0
+            for m in masks:
+                a = m[:, i] if axis == 1 else m[i]
+                b = m[:, i + 1] if axis == 1 else m[i + 1]
+                d += int((a ^ b).sum())
+            c.append(d)
+        return c + [10 ** 9]
+    dx = _pick(cost(1), kx, cx.min(), cx.max()); dy = _pick(cost(0), ky, cy.min(), cy.max())
+    keepx = [i for i in range(W) if i not in dx]; keepy = [i for i in range(H) if i not in dy]
+    mapx = {o: n for n, o in enumerate(keepx)}; mapy = {o: n for n, o in enumerate(keepy)}
+    shape = (len(keepy), len(keepx))
+    def near(mp, v):
+        while v not in mp:
+            v += 1
+        return mp[v]
+    out = []
+    for f, m in zip(frames, masks):
+        res = {ink: m[np.ix_(keepy, keepx)]}
+        acc = {}
+        for (x, y), c in f.items():
+            if c != ink:
+                acc.setdefault(c, set()).add((x - x0, y - y0))
+        for c, pts in acc.items():
+            r = res.setdefault(c, np.zeros(shape, bool))
+            for comp in components(pts):
+                ax, ay = min(x for x, _ in comp), min(y for _, y in comp)
+                AX, AY = near(mapx, ax), near(mapy, ay)
+                for x, y in comp:
+                    X, Y = AX + x - ax, AY + y - ay
+                    if 0 <= Y < shape[0] and 0 <= X < shape[1]:
+                        r[Y, X] = True
+        out.append(res)
+    return out, shape
