@@ -52,3 +52,8 @@ package, lets you upgrade one app at a time.
 - The brand mark is dark on `--text`, fixed in height and free in width.
 - `--record` means "capture running", not "destructive" — it is a separate
   token from `--danger`.
+- No coloured stripes on an edge. A card, row, notice or panel never gets a
+  bar of colour down one side (thick `border-left`/`border-right`, inset
+  shadow, narrow `::before`) for category, project or status. Use the small
+  square or dot next to the text, or a solid badge or notice. Thin neutral
+  1 px dividers are fine.
