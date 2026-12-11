@@ -49,6 +49,13 @@ timers. Both self-hosted, SIL OFL.
 
 ## Unreleased
 
+### Rules
+- **No coloured edge stripes.** Cards, rows, notices and panels never carry a
+  bar of colour down one side for category, project or status. Colour goes in
+  the small square or dot next to the text, or in a solid badge or notice.
+  Nothing in AUROR itself used one; apps that do (thick `border-left`, inset
+  shadows, narrow `::before`) have to remove them.
+
 ### Added
 - `js/i18n.js` — the string table the Voice section always documented, now
   real. IT default, EN equal, `data-i18n` / `-placeholder` / `-title`

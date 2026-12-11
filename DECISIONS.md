@@ -131,3 +131,18 @@ for anything that has to line up. Both self-hosted from `fonts/`, both OFL.
 - **Axes.** Space Grotesk carries `wght 300–700` and no optical size, so the
   type specimen's `opsz` slider is gone and the weight range is capped to what
   the file holds.
+
+## No coloured edge stripes (2026-12-11)
+
+Operator decision: a coloured bar down the side of a card, row, notice or
+panel is banned everywhere — in AUROR and in every app built on it.
+
+| Decision | Rejected alternative |
+|---|---|
+| Colour of a category, project or status = small square or dot (8–9 px) next to the text, or a solid badge / solid `.aurorNotice` | Thick `border-left`/`border-right`, `box-shadow: inset Npx 0`, narrow `::before` bars |
+
+Why: the stripe is decoration that competes with the content (principle 01),
+it reads as a different component on every screen, and it carries meaning
+only in colour. The surface stays even; the colour sits next to the words it
+qualifies. Thin neutral 1 px dividers between columns or rows are not stripes.
+
